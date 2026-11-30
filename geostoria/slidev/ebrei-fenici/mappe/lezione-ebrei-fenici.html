@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due popoli, due eredità · Ebrei e Fenici</title>
+<!-- Fonti e licenze: Natural Earth (pubblico dominio), Pleiades (CC BY 3.0), OpenMoji (CC BY-SA 4.0), Lexend e Noto Sans Phoenician (OFL); foto con autore e licenza nelle didascalie. -->
+<style>
+@font-face{font-family:Lexend;src:url(lib/font/Lexend-variabile.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans Phoenician";src:url(lib/font/NotoSansPhoenician-Regular.ttf) format("truetype");font-display:swap}
+:root{--u:min(1vh,.5625vw);--testo:#1d2430;--grigio:#6b7280;--terra:#efe3c4;--mare:#bcdcea;--fiume:#5f9fc6;--roma:#b8322a;--lapis:#1f4e8c;--ocra:#b97a12;--verde:#2f7d4f;--porpora:#8e2a6b;--viola:#6b3fa0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--testo);font-family:Lexend,"Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+.tutto{display:grid;grid-template-columns:60% 40%;grid-template-rows:1fr auto;height:100vh}
+.palco{position:relative;background:#f6efdd;overflow:hidden}
+.vis{position:absolute;inset:0;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:calc(1.5*var(--u)) 1vw}
+.vis.ora{opacity:1;pointer-events:auto}
+body.pronto .vis{transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){body.pronto .vis{transition:none}}
+.vis svg{width:100%;height:100%;display:block}
+.vis.figura{padding:calc(2*var(--u)) 1.2vw}
+figure{margin:0}
+figcaption{font-size:calc(2.7*var(--u));line-height:1.2;padding:calc(.6*var(--u)) .2vw 0}
+figcaption b{font-size:calc(3*var(--u));color:var(--porpora);margin-right:.4vw}
+figcaption small{display:block;font-size:calc(1.5*var(--u));color:var(--grigio)}
+.reperti{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(1.4*var(--u)) 1.2vw;padding:calc(.5*var(--u)) .6vw calc(4.5*var(--u))}
+.reperti figure{display:flex;flex-direction:column;min-height:0}
+.reperti img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:calc(1*var(--u));background:#000}
+.reperti img.intera{object-fit:contain}
+.reperti img.chiara{background:#e3e3e1}
+figure.lunga{width:100%;padding:0 .6vw}
+figure.lunga img{width:100%;border-radius:calc(1*var(--u));display:block}
+figure.lunga img.disegno{margin-top:calc(1.4*var(--u));border:1px solid #e0d6bb}
+figure.lunga figcaption{font-size:calc(2.8*var(--u))}
+figure.lunga figcaption b{display:block}
+.vis.figura img{max-width:100%;max-height:100%;object-fit:contain;border-radius:calc(1*var(--u));border:1px solid #e0d6bb;background:#fff}
+.pannello{display:flex;flex-direction:column;padding:calc(2.6*var(--u)) 2.2vw calc(1.6*var(--u)) 2vw;gap:calc(1.5*var(--u));overflow:hidden}
+.sopra{font-size:calc(2.1*var(--u));font-weight:600;color:var(--grigio);text-transform:uppercase;letter-spacing:.08em}
+.titolo{margin:0;font-size:calc(4.9*var(--u));font-weight:700;color:var(--roma);line-height:1.08}
+.blocco{font-size:calc(3.3*var(--u));line-height:1.32}
+.blocco b{color:var(--lapis)}
+.blocco .quando{display:block;font-size:calc(2.8*var(--u));font-weight:600;color:var(--ocra);letter-spacing:.03em}
+.blocco.q{margin-top:auto;border-left:calc(.6*var(--u)) solid var(--ocra);padding:calc(1*var(--u)) 0 calc(1*var(--u)) 1vw;background:#faf3e3;border-radius:0 calc(.6*var(--u)) calc(.6*var(--u)) 0;color:#4a3a12}
+.blocco.q::before{content:"Sul quaderno";display:block;font-size:calc(1.9*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ocra);margin-bottom:calc(.3*var(--u))}
+.blocco.q.uscita::before{content:"Biglietto d’uscita"}
+.blocco .moji{float:left;width:calc(7*var(--u));height:calc(7*var(--u));margin:0 .8vw 0 -.4vw}
+.blocco.q{background-image:url(lib/openmoji/270F.svg);background-repeat:no-repeat;background-position:right .6vw top calc(.4*var(--u));background-size:calc(5.5*var(--u));padding-right:4.2vw}
+.blocco.q.uscita{background-image:url(lib/openmoji/1F3AB.svg)}
+.sotto{grid-column:1 / 3;display:flex;gap:.5vw;align-items:center;padding:calc(1*var(--u)) 1vw;border-top:1px solid #e5e0d0;background:#fff}
+.sotto button{font:inherit;font-size:calc(1.75*var(--u));padding:calc(.8*var(--u)) .6vw;border-radius:calc(.6*var(--u));border:none;background:#eceae3;color:var(--testo);cursor:pointer;white-space:nowrap}
+.sotto .scena{flex:1}
+.sotto .scena.fatta{background:#cfdcee}
+.sotto .scena.ora{background:var(--roma);color:#fff;font-weight:700}
+.sotto .freccia{background:#fff;border:2px solid var(--lapis);color:var(--lapis);font-size:calc(2.1*var(--u));padding:calc(.6*var(--u)) 1.1vw}
+.sotto .freccia:disabled{opacity:.3;cursor:default}
+.bozza{position:absolute;left:1vw;bottom:calc(.8*var(--u));font-size:calc(1.45*var(--u));color:#8a7a55;background:rgba(255,255,255,.7);padding:calc(.2*var(--u)) .6vw;border-radius:calc(.5*var(--u));z-index:5}
+[data-v]{opacity:0}
+button:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+/* carte */
+.et{font-weight:600;fill:#3b3320;paint-order:stroke;stroke:#fbf6ea;stroke-width:3.5px;stroke-linejoin:round}
+.et.acqua{fill:#2f6f95;font-style:italic;font-weight:500;stroke:#d8ebf3}
+.et.regione{letter-spacing:.14em;fill:#7a6a3a}
+.et.forte{fill:var(--roma);font-weight:700}
+.et.fen{fill:var(--porpora);font-weight:700}
+.traccia{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* visivi in HTML */
+.foglio{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:calc(2.2*var(--u));padding:calc(2*var(--u)) 1.6vw}
+.ipotesi{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}
+.ipotesi .carta{background:#fff;border-top:calc(.8*var(--u)) solid var(--ocra);border-radius:calc(.8*var(--u));padding:calc(2.4*var(--u)) 1.4vw;font-size:calc(3.3*var(--u));line-height:1.3}
+.ipotesi .carta b{display:block;color:var(--ocra);font-size:calc(2.8*var(--u));text-transform:uppercase;letter-spacing:.06em;margin-bottom:calc(.4*var(--u))}
+.catena{display:grid;grid-template-columns:1fr auto 1fr;gap:1vw;align-items:stretch}
+.cassa{background:#fff;border-radius:calc(.9*var(--u));padding:calc(2*var(--u)) 1.2vw;font-size:calc(3.3*var(--u));line-height:1.28;border-left:calc(.7*var(--u)) solid var(--roma)}
+.cassa small{display:block;font-size:calc(2.6*var(--u));font-weight:700;color:var(--roma);letter-spacing:.05em;text-transform:uppercase}
+.va{font-size:calc(4.5*var(--u));color:var(--roma);font-weight:700;text-align:center;align-self:center}
+.ritorno{background:#e8f0f9;border-radius:calc(.9*var(--u));padding:calc(2*var(--u)) 1.3vw;font-size:calc(3.3*var(--u));line-height:1.3}
+.ritorno b{color:var(--lapis)}
+table.confronto{width:100%;border-collapse:separate;border-spacing:0 calc(1.2*var(--u));font-size:calc(3*var(--u));line-height:1.28;table-layout:fixed}
+.confronto th{font-size:calc(3.1*var(--u));padding:calc(1*var(--u)) 1vw;color:#fff;text-align:left}
+.confronto th:nth-child(1){width:21%;background:transparent}
+.confronto th:nth-child(2){background:var(--viola);border-radius:calc(.8*var(--u)) 0 0 calc(.8*var(--u))}
+.confronto th:nth-child(3){background:var(--porpora);border-radius:0 calc(.8*var(--u)) calc(.8*var(--u)) 0}
+.confronto td{background:#fff;padding:calc(1.1*var(--u)) 1vw;vertical-align:top}
+.confronto td:first-child{background:transparent;font-weight:700;color:var(--grigio);font-size:calc(2.3*var(--u));text-transform:uppercase;letter-spacing:.06em;padding-left:0;vertical-align:middle}
+.confronto tr.ere td:not(:first-child){background:#fdf3d7;font-weight:600}
+</style>
+</head>
+<body>
+<main class="tutto">
+  <div class="palco">
+    <div class="vis" data-vis="m1"><svg id="m1" aria-label="Carta schematica del Vicino Oriente"></svg></div>
+    <div class="vis" data-vis="m2"><svg id="m2" aria-label="Carta schematica del Mediterraneo con le rotte dei Fenici"></svg></div>
+    <div class="vis" data-vis="linea"><svg id="linea" viewBox="0 0 960 520" aria-label="Linea del tempo del regno ebraico"></svg></div>
+    <div class="vis" data-vis="alfabeto"><svg id="alfa" viewBox="0 0 960 470" aria-label="Dalle lettere fenicie alle nostre"></svg></div>
+    <div class="vis" data-vis="ipotesi"><div class="foglio">
+      <div class="ipotesi">
+        <div class="carta" data-v="1.2"><b>Il racconto · da fuori</b>Abramo arriva da Ur, in Mesopotamia. Gli scavi non trovano tracce di questo spostamento.</div>
+        <div class="carta" data-v="1.2"><b>Gli scavi · sul posto</b>Verso il 1200 a.C. circa 250 villaggi sulle alture di Canaan: gli Ebrei sarebbero indigeni.</div>
+      </div>
+    </div></div>
+    <div class="vis" data-vis="schema"><div class="foglio">
+      <div class="catena">
+        <div class="cassa" data-v="4.0"><small>587 a.C.</small>Nabucodonosor distrugge Gerusalemme e il Tempio.</div>
+        <div class="va" data-v="4.0">→</div>
+        <div class="cassa" data-v="4.0"><small>Deportazione</small>La classe dirigente e gli artigiani portati a Babilonia.</div>
+      </div>
+      <div class="ritorno" data-v="4.2"><b>538 a.C.</b> Ciro, re dei Persiani, lascia tornare i deportati in Palestina, ora provincia persiana. Si riorganizzano la terra e il <b>culto</b>.</div>
+    </div></div>
+    <div class="vis" data-vis="confronto"><div class="foglio">
+      <table class="confronto">
+        <tr data-v="7.0"><th></th><th>Ebrei</th><th>Fenici</th></tr>
+        <tr data-v="7.0"><td>Dove</td><td>Sud della Terra di Canaan: alture e valle del Giordano.</td><td>Nord della Terra di Canaan: costa tra il mare e i monti del Libano.</td></tr>
+        <tr data-v="7.0"><td>Come vivono</td><td>Pastori e contadini.</td><td>Marinai, mercanti, artigiani.</td></tr>
+        <tr data-v="7.1"><td>Chi comanda</td><td>Tribù, poi un regno; dal 920 circa due regni.</td><td>Città-stato indipendenti, mai uno Stato unico.</td></tr>
+        <tr data-v="7.1"><td>Religione</td><td>Un solo Dio: monoteismo.</td><td>Ogni città ha il suo dio; Baal e Astarte sono comuni a tutta l’area.</td></tr>
+        <tr class="ere" data-v="7.2"><td>Eredità</td><td>La Bibbia e il monoteismo.</td><td>L’alfabeto e un Mediterraneo unito dai commerci.</td></tr>
+      </table>
+    </div></div>
+    <div class="vis figura" data-vis="i-bibbia"><img src="../img/ebrei-fenici-bibbia.jpg" alt="Infografica: un libro, due letture. La Bibbia racconta, lo storico controlla"></div>
+    <div class="vis" data-vis="reperti"><div class="reperti">
+      <figure data-v="5.1"><img class="intera" src="../img/ebrei-fenici-murice.jpg" alt="Tre conchiglie di murice, con lunghe spine"><figcaption><b>Porpora</b> Dal murice. <small>foto H. Zell, CC BY-SA 3.0</small></figcaption></figure>
+      <figure data-v="5.1"><img src="../img/ebrei-fenici-cedro.jpg" alt="Un cedro sui monti del Libano"><figcaption><b>Legno di cedro</b> Dai monti del Libano. <small>foto V. Argenberg, CC BY 4.0</small></figcaption></figure>
+      <figure data-v="5.1"><img class="intera chiara" src="../img/ebrei-fenici-vetro.jpg" alt="Piccola testa barbuta di vetro, da appendere"><figcaption><b>Vetro</b> Un pendente. <small>Metropolitan Museum, CC0</small></figcaption></figure>
+      <figure data-v="5.1"><img src="../img/ebrei-fenici-nave.jpg" alt="Rilievo in pietra: una nave a remi con scudi appesi alle fiancate"><figcaption><b>La nave</b> Rilievo assiro, 700 a.C. circa. <small>foto SpeakingArch, CC BY-SA 4.0</small></figcaption></figure>
+    </div></div>
+    <div class="vis" data-vis="iscrizione"><figure class="lunga" data-v="6.3"><img src="../img/ebrei-fenici-ahiram.jpg" alt="Bordo di un sarcofago di pietra con lettere fenicie incise"><img class="disegno" src="../img/ebrei-fenici-ahiram-disegno.png" alt="Disegno delle lettere dell’iscrizione, su quattro righe"><figcaption><b>Sarcofago di Ahiram, re di Biblo</b> 1000 a.C. circa. Sopra un tratto della pietra, sotto il disegno di tutta l’iscrizione. Si legge da destra a sinistra. <small>Museo nazionale di Beirut · foto Onceinawhile e disegno, pubblico dominio (Wikimedia Commons)</small></figcaption></figure></div>
+    <div class="vis figura" data-vis="i-cattivita"><img src="../img/ebrei-fenici-cattivita.jpg" alt="Infografica: senza terra, senza re, senza Tempio. Come si resta un popolo? Un libro, un solo Dio, regole comuni"></div>
+    <div class="bozza">Natural Earth · Pleiades (CC BY) · OpenMoji (CC BY-SA 4.0) · NotebookLM</div>
+  </div>
+  <div class="pannello" id="pannello" aria-live="polite"></div>
+  <nav class="sotto" id="sotto" aria-label="Scene della lezione"></nav>
+</main>
+<script src="lib/anime.umd.min.js"></script>
+<script src="lib/carte-ebrei-fenici.js"></script>
+<script>
+const A = window.anime, NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+function E(t, a, p, x) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; }
+
+// ---------- scene: testi del pannello. Ogni voce di «passi» è un passo; «q» = consegna sul quaderno ----------
+const SCENE = [
+  {nome: 'Dove', titolo: 'Un corridoio fra due giganti', min: 4, vis: 'm1', passi: [
+    'Una striscia stretta tra mare e deserto: il <b>corridoio</b> fra Egitto e Mesopotamia.',
+    'Tutta la striscia è la <b>Terra di Canaan</b>. A nord la <b>Fenicia</b>, a sud la <b>Palestina</b>.',
+    {q: 'Vivere in un corridoio fra due grandi potenze: scrivi un vantaggio e un rischio.'}]},
+  {nome: 'Chi sono', titolo: 'Chi sono gli Ebrei?', min: 8, vis: f => f === 2 ? 'ipotesi' : 'i-bibbia', passi: [
+    'Pastori nomadi o <b>seminomadi</b>, divisi in <b>tribù</b>. La loro storia è nella <b>Bibbia</b>.',
+    'La Bibbia è una fonte, non un libro di storia.',
+    'Da dove vengono? Racconto e scavi non coincidono.',
+    {q: 'La Bibbia è una fonte storica? Scrivi un motivo per dire sì e una cautela.'}]},
+  {nome: 'Migrazioni', titolo: 'Tre viaggi nel racconto biblico', min: 8, vis: 'm1', passi: [
+    '<img class="moji" src="lib/openmoji/1F411.svg" alt=""><span class="quando">1 · da Ur a Canaan, XIX-XVIII sec. a.C.</span>Con <b>Abramo</b>. I pastori nomadi cercano <b>terre migliori</b>.',
+    '<img class="moji" src="lib/openmoji/1F3DC.svg" alt=""><span class="quando">2 · da Canaan all’Egitto, XVII-XVI sec. a.C.</span>Causa: una <b>carestia</b>. Poi i lavori forzati.',
+    '<img class="moji" src="lib/openmoji/26D3.svg" alt=""><span class="quando">3 · l’esodo, 1250 a.C. circa</span>Con <b>Mosè</b>. Causa: la <b>schiavitù</b>. Sul Sinai le <b>Tavole della Legge</b>.',
+    {q: 'Tre spostamenti, tre cause: scrivile in tre parole ciascuna.'}]},
+  {nome: 'Il regno', titolo: 'Un regno: nasce, si spezza, cade', min: 8, vis: 'linea', passi: [
+    '<span class="quando">Perché un re</span>I <b>Filistei</b> premono: le tribù si uniscono sotto <b>Saul</b>.',
+    '<b>David</b>: Gerusalemme capitale. <b>Salomone</b>: il <b>Tempio</b>.',
+    '<span class="quando">Perché la crisi</span>Tasse, lavori forzati, nord e sud diversi: il regno si <b>divide</b>.',
+    'Due regni piccoli fra imperi grandi: <b>Assiri</b>, poi <b>Babilonesi</b>.',
+    {q: 'Una causa della nascita del regno, una causa della sua crisi.'}]},
+  {nome: 'Babilonia', titolo: 'La cattività babilonese', min: 6, vis: f => f === 1 ? 'i-cattivita' : 'schema', passi: [
+    '«Cattività» vuol dire <b>prigionia</b>, a Babilonia.',
+    'A Babilonia gli Ebrei <b>ripensano</b> chi sono: culto, studio della legge, attesa di un <b>messia</b>.',
+    '<span class="quando">538 a.C.</span>Il ritorno, con <b>Ciro</b>.',
+    {q: 'Perché mettere per iscritto leggi e tradizioni aiuta un popolo a non scomparire?'}]},
+  {nome: 'I Fenici', titolo: 'I Fenici: la scelta del mare', min: 8, vis: f => f === 0 ? 'm1' : f === 1 ? 'reperti' : 'm2', passi: [
+    'Costa piena di approdi, una striscia di pianura, alle spalle i monti dei <b>cedri</b>. <b>Biblo, Sidone, Tiro</b>: città-stato.',
+    'Vendono <b>porpora</b>, legno di cedro, vetro. Cercano <b>metalli</b>.',
+    '<span class="quando">Dopo il 1200 a.C.</span>Le navi attraversano tutto il <b>Mediterraneo</b>, fino oltre Gibilterra.',
+    '<b>Emporio</b>: scalo per gli scambi. <b>Colonia</b>: centro dove si va ad abitare. <b>Cartagine</b>: fondata da Tiro, fine IX sec. a.C.',
+    {q: 'Guarda dove stanno gli scali: isolette e promontori. Perché proprio lì?'}]},
+  {nome: 'L’alfabeto', titolo: 'Ventidue segni', min: 7, vis: f => f === 3 ? 'iscrizione' : 'alfabeto', passi: [
+    'Scritture più antiche: migliaia di segni. Alfabeto fenicio: <b>22</b>, uno per ogni suono.',
+    '<span class="quando">VIII sec. a.C.</span>I <b>Greci</b> aggiungono le <b>vocali</b>.',
+    'Poi Etruschi e <b>Romani</b>: le nostre lettere.',
+    'Dal vero: l’iscrizione di <b>Ahiram</b>, re di Biblo. Riconosci qualche segno?',
+    {q: 'Migliaia di segni oppure ventidue: che cosa cambia per chi vuole imparare a scrivere?'}]},
+  {nome: 'Due eredità', titolo: 'Due popoli, due eredità', min: 6, vis: 'confronto', passi: [
+    'Vicini, ma opposti.',
+    'Nessuno dei due costruisce un impero.',
+    'Quello che lasciano dura ancora.',
+    {q: 'Due popoli piccoli, senza impero. Che cosa lasciano che Assiri e Persiani non hanno lasciato? Tre righe.', uscita: true}]}
+];
+
+// ---------- luoghi antichi: coordinate da Pleiades (pleiades.stoa.org, CC BY 3.0). [numero della scheda, longitudine, latitudine] ----------
+const PLEIADES = {
+  Ur: [912985, 46.105, 30.961], Harran: [658427, 39.031, 36.864], Gerusalemme: [687928, 35.235, 31.777], Sinai: [746815, 33.922, 28.588],
+  Biblo: [668216, 35.646, 34.119], Sidone: [678393, 35.373, 33.562], Tiro: [678437, 35.202, 33.269], Cizio: [707534, 33.632, 34.921],
+  Cartagine: [314921, 10.323, 36.853], Mozia: [462373, 12.468, 37.867], Palermo: [462410, 13.352, 38.111], Solunto: [462498, 13.532, 38.093],
+  Nora: [471979, 9.016, 38.984], Tharros: [472032, 8.441, 39.875], Malta: [462310, 14.400, 35.885], Cadice: [256177, -6.293, 36.529],
+  Malaga: [265963, -4.420, 36.720], Ibiza: [265883, 1.432, 38.908], Leptis: [344448, 14.297, 32.636], Lixus: [275666, -6.110, 35.200]
+};
+const L = n => PLEIADES[n].slice(1);
+
+// ---------- carta 1: Vicino Oriente ----------
+const m1 = $('m1'), K1 = 40, KY1 = 47.7, LO1 = 27, LA1 = 38.6;
+const P1 = ([lo, la]) => [(lo - LO1) * K1, (LA1 - la) * KY1];
+const W1 = (49.4 - LO1) * K1, H1 = (LA1 - 27) * KY1;
+m1.setAttribute('viewBox', `0 0 ${W1} ${H1}`);
+const pts = (l, P) => l.map(p => P(p).map(n => n.toFixed(1)).join(',')).join(' ');
+function curva(l, P) { // spline di Catmull-Rom, per percorsi morbidi
+  const q = l.map(P); let d = `M${q[0][0].toFixed(1)},${q[0][1].toFixed(1)}`;
+  for (let i = 0; i < q.length - 1; i++) {
+    const a = q[i - 1] || q[i], b = q[i], c = q[i + 1], e = q[i + 2] || c;
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+  }
+  return d;
+}
+// coste, fiumi e laghi: Natural Earth (pubblico dominio), vedi sorgenti/genera-carte-natural-earth.py
+const NE = window.CARTE_NE;
+function fondo(svg, g, w, h, P, box) {   // box = [lon ovest, lat sud, lon est, lat nord] dell'immagine del rilievo
+  E('rect', {x: -400, y: -400, width: w + 800, height: h + 800, fill: 'var(--mare)'}, svg);
+  E('path', {d: g.terra, fill: 'var(--terra)', 'fill-rule': 'evenodd', stroke: '#cdbf98', 'stroke-width': .8, 'vector-effect': 'non-scaling-stroke'}, svg);
+  E('path', {d: g.terra, 'fill-rule': 'evenodd', 'clip-rule': 'evenodd'}, E('clipPath', {id: 'terra-' + svg.id}, svg));
+  const [x0, y0] = P([box[0], box[3]]), [x1, y1] = P([box[2], box[1]]);
+  E('image', {href: `lib/rilievo-${svg.id}.jpg`, x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'none', 'clip-path': `url(#terra-${svg.id})`, opacity: .6, style: 'mix-blend-mode:multiply'}, svg);
+  E('path', {d: g.fiumi, fill: 'none', stroke: 'var(--fiume)', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke'}, svg);
+  if (g.laghi) E('path', {d: g.laghi, fill: 'var(--fiume)'}, svg);
+}
+fondo(m1, NE.m1, W1, H1, P1, [16.5, 18.5, 60, 47.5]);
+// la striscia: Canaan e Fenicia
+E('polygon', {points: pts([[33.9,31.1],[34.2,32.2],[34.8,33.3],[35.2,34.3],[35.4,35.6],[36.35,35.6],[36.3,34.2],[36.0,33.2],[35.85,32.2],[35.7,31.1],[34.9,30.8]], P1), fill: '#d99a1e', opacity: 0, 'clip-path': 'url(#terra-m1)', 'data-v': '0.0 2.0 5.0', style: 'mix-blend-mode:multiply', 'data-op': .42}, m1);
+function et1(t, lo, la, o = {}) { const [x, y] = P1([lo, la]); return E('text', {x: x + (o.dx || 0), y: y + (o.dy || 0), class: 'et ' + (o.c || ''), 'font-size': o.s || 22, 'text-anchor': o.a || 'middle', ...(o.v ? {'data-v': o.v} : {})}, m1, t); }
+function punto1(lo, la, o = {}) { const [x, y] = P1([lo, la]); return E('circle', {cx: x, cy: y, r: o.r || 5, fill: o.f || 'var(--testo)', stroke: '#fbf6ea', 'stroke-width': o.r ? o.r * .3 : 1.5, ...(o.v ? {'data-v': o.v} : {})}, m1); }
+const LONT = '0.0-0 2.0';   // etichette per la carta intera
+et1('Mar Mediterraneo', 30.6, 33.6, {c: 'acqua', s: 23, v: LONT});
+et1('EGITTO', 29.0, 29.4, {c: 'regione', s: 23, v: LONT}); et1('MESOPOTAMIA', 45.6, 35.5, {c: 'regione', s: 23, v: LONT});
+et1('ANATOLIA', 33.5, 38.0, {c: 'regione', s: 22, v: LONT}); et1('deserto', 39.8, 31.2, {c: 'regione', s: 21, v: LONT});
+et1('Nilo', 30.75, 28.9, {c: 'acqua', s: 20, a: 'end', v: LONT}); et1('Eufrate', 40.9, 34.1, {c: 'acqua', s: 20, a: 'end', v: LONT}); et1('Tigri', 44.3, 34.6, {c: 'acqua', s: 20, a: 'start', v: LONT});
+et1('CANAAN', 34.2, 32.3, {c: 'forte', s: 22, a: 'end', v: '2.0'});
+// etichette per la carta stretta sul Levante (scene 1 e 6)
+const VIC = '0.1 5.0';
+et1('PALESTINA', 34.25, 32.35, {c: 'forte', s: 10, a: 'end', v: '0.1'});
+et1('FENICIA', 34.95, 34.75, {c: 'fen', s: 10, a: 'end', v: VIC});
+['Biblo', 'Sidone', 'Tiro'].map(n => [n, ...L(n)]).forEach(([n, lo, la]) => { punto1(lo, la, {r: 2.6, f: 'var(--porpora)', v: VIC}); et1(n, lo, la, {s: 9.4, a: 'end', dx: -5, dy: 3, v: VIC}); });
+punto1(...L('Gerusalemme'), {r: 2.6, f: 'var(--roma)', v: '0.1'}); et1('Gerusalemme', ...L('Gerusalemme'), {s: 9.4, a: 'end', dx: -5, dy: 3, v: '0.1'});
+et1('Giordano', 35.7, 32.45, {c: 'acqua', s: 8.6, a: 'start', v: '0.1'}); et1('Mar Morto', 35.7, 31.35, {c: 'acqua', s: 8.6, a: 'start', v: '0.1'});
+et1('monti del Libano', 36.05, 33.85, {c: 'regione', s: 8.6, a: 'start', v: VIC}); et1('cedri', 36.05, 33.62, {c: 'regione', s: 8.6, a: 'start', v: '5.0'});
+et1('Mar Mediterraneo', 33.4, 33.4, {c: 'acqua', s: 9, v: VIC}); et1('Cipro', 33.4, 35.1, {c: 'regione', s: 8.6, v: VIC});
+// migrazioni (scena 3)
+punto1(...L('Ur'), {v: '2.0'}); et1('Ur', ...L('Ur'), {a: 'start', dx: 9, dy: 18, v: '2.0'});
+punto1(...L('Harran'), {v: '2.0'}); et1('Harran', ...L('Harran'), {a: 'start', dx: 9, dy: -7, v: '2.0'});
+punto1(...L('Gerusalemme'), {v: '2.0', f: 'var(--roma)'});
+const rotta1 = (l, col, v, n, pn) => {
+  const p = E('path', {d: curva(l, P1), class: 'traccia', stroke: col, 'stroke-width': 5, 'data-v': v}, m1);
+  const [x, y] = P1(pn), g = E('g', {'data-v': v}, m1);
+  E('circle', {cx: x, cy: y, r: 16, fill: col, stroke: '#fff', 'stroke-width': 2.5}, g); E('text', {x, y: y + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#fff'}, g, n);
+  return p;
+};
+rotta1([L('Ur'),[44.6,32.6],[42.2,34.3],[40.2,35.6],L('Harran'),[37.3,36.0],[36.4,33.6],[35.6,32.2]], 'var(--lapis)', '2.0', 1, [38.15, 36.5]);
+rotta1([[35.1,31.6],[34.3,31.0],[33.0,30.75],[31.9,30.7]], 'var(--ocra)', '2.1', 2, [33.2, 30.75]);
+rotta1([[31.9,30.5],[32.65,30.0],[33.1,29.2],[33.55,28.8],L('Sinai'),[34.5,29.2],[35.2,30.0],[35.85,31.0],[35.9,31.8],[35.5,31.9]], 'var(--roma)', '2.2', 3, [34.75, 29.4]);
+{ const [x, y] = P1(L('Sinai')); E('path', {d: `M${x - 9},${y + 8} L${x},${y - 9} L${x + 9},${y + 8} Z`, fill: '#7a5a2a', stroke: '#fbf6ea', 'stroke-width': 1.5, 'data-v': '2.2'}, m1); }
+et1('Sinai', ...L('Sinai'), {a: 'end', dx: -13, dy: 6, v: '2.2'});
+const VB1 = [0, 0, W1, H1], VBLEV = [(32.2 - LO1) * K1, (LA1 - 35.75) * KY1, 6.4 * K1, 6.1 * KY1];
+
+// ---------- carta 2: Mediterraneo ----------
+const m2 = $('m2'), K2 = 20, KY2 = 25.4, LO2 = -10, LA2 = 46.5, W2 = 47.5 * K2, H2 = 17 * KY2;
+const P2 = ([lo, la]) => [(lo - LO2) * K2, (LA2 - la) * KY2];
+m2.setAttribute('viewBox', `0 0 ${W2} ${H2}`);
+fondo(m2, NE.m2, W2, H2, P2, [-31, 13.5, 59, 63]);
+function et2(t, lo, la, o = {}) { const [x, y] = P2([lo, la]); return E('text', {x: x + (o.dx || 0), y: y + (o.dy || 0), class: 'et ' + (o.c || ''), 'font-size': o.s || 19, 'text-anchor': o.a || 'middle', ...(o.v ? {'data-v': o.v} : {})}, m2, t); }
+et2('Mar Mediterraneo', 22.5, 33.3, {c: 'acqua', s: 24}); et2('Atlantico', -9.75, 33.2, {c: 'acqua', s: 20, a: 'start'});
+et2('SPAGNA', -3.8, 40.2, {c: 'regione', s: 22}); et2('AFRICA', 5, 33.0, {c: 'regione', s: 22}); et2('ITALIA', 12.6, 43.0, {c: 'regione', s: 20}); et2('GRECIA', 21.9, 39.9, {c: 'regione', s: 20}); et2('EGITTO', 28.2, 29.6, {c: 'regione', s: 21});
+// rotte: partono una dopo l'altra, con una nave davanti
+const rotta2 = l => E('path', {d: curva(l, P2), class: 'traccia nave', stroke: 'var(--porpora)', 'stroke-width': 3.6, 'stroke-dasharray': '', 'data-v': '5.2'}, m2);
+rotta2([[35.1,33.3],[33.8,34.3],[30,34.9],[25,34.5],[20,35.2],[14.6,35.6],[12.0,36.8],[11.2,37.35],[10.45,37.0]]);
+rotta2([[10.5,37.2],[11.5,37.6],[12.3,37.8],[12.5,38.3],[13.4,38.3]]);
+rotta2([[10.3,37.45],[9.7,38.3],[9.05,38.95]]);
+rotta2([[9.0,38.8],[7,38.6],[4,38.6],[1.75,38.8],[0.4,38.0],[-0.5,37.0],[-2.2,36.4],[-4.3,36.45],[-5.45,36.0],[-5.95,36.02],[-6.4,36.4]]);
+const nave = E('g', {opacity: 0}, m2); E('path', {d: 'M-11,-3 L11,-3 L7,5 L-7,5 Z', fill: '#4a1838'}, nave); E('path', {d: 'M0,-3 L0,-17 L9,-5 Z', fill: '#fff', stroke: '#4a1838', 'stroke-width': 1.2}, nave);
+function sito(n, lo, la, o = {}) {
+  const [x, y] = P2([lo, la]), v = o.v || '5.3';
+  E('circle', {cx: x, cy: y, r: o.r || 5.5, fill: o.f || 'var(--porpora)', stroke: '#fff', 'stroke-width': 1.8, 'data-v': v}, m2);
+  if (n) et2(n, lo, la, {s: o.s || 22, a: o.a || 'start', dx: o.dx == null ? 9 : o.dx, dy: o.dy == null ? 6 : o.dy, v, c: o.c});
+}
+sito('Tiro', ...L('Tiro'), {v: '5.2', a: 'end', dx: -10, dy: 7, c: 'fen'}); sito('', ...L('Sidone'), {v: '5.2'}); sito('', ...L('Biblo'), {v: '5.2'});
+et2('FENICIA', 34.7, 32.25, {c: 'fen', s: 20, a: 'end', v: '5.2'});
+sito('Cartagine', ...L('Cartagine'), {r: 8, a: 'middle', dx: -12, dy: 28, c: 'fen', s: 25});
+sito('Mozia', ...L('Mozia'), {a: 'end', dx: 8, dy: -15}); sito('Palermo · Solunto', ...L('Palermo'), {a: 'start', dx: 14, dy: -15}); sito('', ...L('Solunto'));
+sito('Nora', ...L('Nora'), {a: 'end', dx: -10, dy: 9}); sito('Tharros', ...L('Tharros'), {a: 'end', dx: -10, dy: 2});
+sito('Malta', ...L('Malta'), {a: 'middle', dx: 0, dy: 26}); sito('', ...L('Cizio'));
+sito('Cadice', ...L('Cadice'), {a: 'start', dx: -34, dy: -14}); sito('Malaga', ...L('Malaga'), {a: 'start', dx: -4, dy: -40, s: 20}); sito('Ibiza', ...L('Ibiza'), {a: 'middle', dx: 0, dy: -12, s: 20});
+sito('Leptis', ...L('Leptis'), {a: 'middle', dx: 0, dy: 24, s: 20}); sito('Lixus', ...L('Lixus'), {a: 'start', dx: 9, dy: 14, s: 20});
+
+// ---------- linea del tempo del regno ----------
+const li = $('linea'), X = a => 60 + (1050 - a) * 1.45;
+const YU = 250, YI = 190, YG = 310, HB = 50;
+E('line', {x1: 50, y1: 455, x2: 900, y2: 455, stroke: '#9ca3af', 'stroke-width': 3, 'stroke-linecap': 'round'}, li);
+[1000, 900, 800, 700, 600].forEach(a => { E('line', {x1: X(a), y1: 447, x2: X(a), y2: 463, stroke: '#9ca3af', 'stroke-width': 2.5}, li); E('text', {x: X(a), y: 490, 'text-anchor': 'middle', 'font-size': 25, 'font-weight': 600, fill: '#6b7280'}, li, a); });
+E('text', {x: 900, y: 490, 'text-anchor': 'end', 'font-size': 22, fill: '#6b7280'}, li, 'a.C.');
+const bIsr = E('rect', {x: X(920), y: YU, width: 0, height: HB, rx: 6, fill: 'var(--lapis)'}, li);
+const bGiu = E('rect', {x: X(920), y: YU, width: 0, height: HB, rx: 6, fill: 'var(--verde)'}, li);
+const bUni = E('rect', {x: X(1020), y: YU, width: 0, height: HB, rx: 6, fill: 'var(--viola)'}, li);
+const nomeRe = (t, a, y, v) => { const g = E('g', {'data-v': v}, li); E('line', {x1: X(a), y1: y + 8, x2: X(a), y2: YU, stroke: 'var(--viola)', 'stroke-width': 2}, g); E('circle', {cx: X(a), cy: YU, r: 4.5, fill: 'var(--viola)'}, g); E('text', {x: X(a) + 7, y: y + 18, 'font-size': 27, 'font-weight': 700, fill: 'var(--viola)'}, g, t); };
+nomeRe('Saul · 1020 circa', 1020, 22, '3.0'); nomeRe('David · 1000 circa', 1000, 62, '3.1'); nomeRe('Salomone · 960 circa', 960, 102, '3.1');
+E('text', {x: X(1020), y: YU + HB + 30, 'font-size': 24, 'font-weight': 600, fill: 'var(--viola)', 'data-v': '3.1-1'}, li, 'regno unito · capitale Gerusalemme');
+E('line', {x1: X(920), y1: 160, x2: X(920), y2: 398, stroke: 'var(--roma)', 'stroke-width': 2.5, 'stroke-dasharray': '6 6', 'data-v': '3.2'}, li);
+E('text', {x: X(920), y: 424, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: 'var(--roma)', 'data-v': '3.2'}, li, '920 circa · il regno si divide');
+E('text', {x: X(920) + 10, y: YI - 12, 'font-size': 24, 'font-weight': 700, fill: 'var(--lapis)', 'data-v': '3.2'}, li, 'ISRAELE · a nord · capitale Samaria');
+E('text', {x: X(920) + 10, y: YG + HB + 26, 'font-size': 24, 'font-weight': 700, fill: 'var(--verde)', 'data-v': '3.2'}, li, 'GIUDA · a sud · capitale Gerusalemme');
+const fine = (a, y, t, t2) => { const g = E('g', {'data-v': '3.3'}, li), x = X(a); E('path', {d: `M${x - 10},${y - 10} L${x + 10},${y + 10} M${x + 10},${y - 10} L${x - 10},${y + 10}`, stroke: 'var(--roma)', 'stroke-width': 5.5, 'stroke-linecap': 'round'}, g); E('text', {x: x + 20, y: y - 3, 'font-size': 27, 'font-weight': 700, fill: 'var(--roma)'}, g, t); E('text', {x: x + 20, y: y + 22, 'font-size': 23, 'font-weight': 600, fill: '#3b3320'}, g, t2); };
+fine(722, YI + HB / 2, '722', 'gli Assiri'); fine(587, YG + HB / 2, '587', 'i Babilonesi');
+
+// ---------- alfabeto: ogni lettera è fatta di segmenti che si spostano ----------
+const al = $('alfa');
+// [segno fenicio (Unicode, carattere Noto Sans Phoenician), nome fenicio, significato, nome greco, lettera greca, lettera latina]
+const LETTERE = [
+  ['\u{10900}', 'aleph', 'bue', 'alfa', 'Α', 'A'], ['\u{10901}', 'beth', 'casa', 'beta', 'Β', 'B'], ['\u{10903}', 'daleth', 'porta', 'delta', 'Δ', 'D'],
+  ['\u{1090A}', 'kaph', 'mano', 'kappa', 'Κ', 'K'], ['\u{1090C}', 'mem', 'acqua', 'mi', 'Μ', 'M'], ['\u{1090F}', 'ayin', 'occhio', 'omicron', 'Ο', 'O'], ['\u{10915}', 'taw', 'segno', 'tau', 'Τ', 'T']
+];
+const fase = (t, t2, v, col) => { const g = E('g', {'data-v': v}, al); E('text', {x: 480, y: 52, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 700, fill: col}, g, t); E('text', {x: 480, y: 90, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 500, fill: '#6b7280'}, g, t2); };
+fase('Fenicio', 'XII sec. a.C. · 22 segni · si scrive da destra a sinistra', '6.0-0', 'var(--porpora)');
+fase('Greco', 'VIII sec. a.C. · arrivano le vocali · si scrive da sinistra a destra', '6.1-1', 'var(--lapis)');
+fase('Latino', 'le lettere dei Romani, e le nostre', '6.2', 'var(--roma)');
+LETTERE.forEach(([vero, nf, sig, ng, lg, ll], i) => {
+  const x0 = 30 + i * 130, y0 = 150;
+  E('rect', {x: x0 - 4, y: y0 - 8, width: 123, height: 131, rx: 12, fill: '#fff', opacity: .75}, al);
+  const segno = (c, v, col, fam, s) => E('text', {x: x0 + 57, y: y0 + 58, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': s, 'font-family': fam, fill: col, 'data-v': v}, al, c);
+  segno(vero, '6.0-0', 'var(--porpora)', '"Noto Sans Phoenician"', 96);
+  segno(lg, '6.1-1', 'var(--lapis)', '"Times New Roman",Times,serif', 100);
+  segno(ll, '6.2', 'var(--roma)', '"Times New Roman",Times,serif', 100);
+  const sc = (v, t, t2, col) => { const g = E('g', {'data-v': v}, al); E('text', {x: x0 + 57, y: 324, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 700, fill: col}, g, t); if (t2) E('text', {x: x0 + 57, y: 356, 'text-anchor': 'middle', 'font-size': 23, fill: '#6b7280'}, g, t2); };
+  sc('6.0-0', nf, '«' + sig + '»', 'var(--porpora)'); sc('6.1-1', ng, '', 'var(--lapis)');
+});
+E('text', {x: 480, y: 418, 'text-anchor': 'middle', 'font-size': 24, fill: '#6b7280', 'data-v': '6.0-0'}, al, 'Ogni segno disegna una cosa e vale per il primo suono del suo nome.');
+E('text', {x: 480, y: 418, 'text-anchor': 'middle', 'font-size': 24, fill: '#6b7280', 'data-v': '6.1-1'}, al, '«Aleph» è una consonante: i Greci la usano per la vocale A.');
+E('text', {x: 480, y: 418, 'text-anchor': 'middle', 'font-size': 24, fill: '#6b7280', 'data-v': '6.2'}, al, 'Fenici → Greci → Etruschi → Romani → noi.');
+
+// ---------- tappe animate per scena: {el, k, da, a}. Prima del passo k l'elemento ha «da», dal passo k ha «a» ----------
+const TAPPE = {
+  0: [{el: m1, k: 1, da: {viewBox: VB1}, a: {viewBox: VBLEV}, dur: 1800}],
+  2: [{el: m1, k: 0, da: {viewBox: VB1}, a: {viewBox: VB1}, dur: 1}],
+  5: [{el: m1, k: 0, da: {viewBox: VBLEV}, a: {viewBox: VBLEV}, dur: 1}],
+  3: [
+    {el: bUni, k: 0, da: {width: 0}, a: {width: X(1000) - X(1020)}, dur: 900},
+    {el: bUni, k: 1, da: {width: X(1000) - X(1020)}, a: {width: X(920) - X(1020)}, dur: 1400},
+    {el: bIsr, k: 2, da: {y: YU, width: 0}, a: {y: YI, width: 120}, dur: 1300}, {el: bGiu, k: 2, da: {y: YU, width: 0}, a: {y: YG, width: 120}, dur: 1300},
+    {el: bIsr, k: 3, da: {y: YI, width: 120}, a: {y: YI, width: X(722) - X(920)}, dur: 1500}, {el: bGiu, k: 3, da: {y: YG, width: 120}, a: {y: YG, width: X(587) - X(920)}, dur: 2300}],
+};
+
+// ---------- motore ----------
+let S = 0, F = 0, corsa = [];
+const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VISIVI = [...document.querySelectorAll('.vis')];
+function intervallo(el, s) { // [da, a] dei passi in cui l'elemento è visibile nella scena s, oppure null
+  for (const t of el.dataset.v.split(' ')) { const [sc, r] = t.split('.'); if (+sc !== s) continue; const [a, b] = r.split('-'); return [+a, b == null ? 99 : +b]; }
+  return null;
+}
+function lung(el) { if (!el.__l) { el.__l = el.getTotalLength(); el.style.strokeDasharray = el.__l; } return el.__l; }
+const pieno = el => el.dataset.op || 1;
+function fissa(el) { el.style.opacity = pieno(el); el.style.transform = ''; if (el.classList.contains('traccia')) { lung(el); el.style.strokeDashoffset = 0; } }
+function nascondi(el) { el.style.opacity = 0; if (el.classList.contains('traccia')) el.style.strokeDashoffset = lung(el); }
+function metti(el, o) { for (const k in o) el.setAttribute(k, Array.isArray(o[k]) ? o[k].join(' ') : o[k]); }
+function misto(da, a, t) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => da[k][i] + (v - da[k][i]) * t) : da[k] + (a[k] - da[k]) * t; return o; }
+function tra(dur, rit, fn, fatto) { const o = {t: 0}; const an = A.animate(o, {t: 1, duration: dur, delay: rit || 0, ease: 'inOutCubic', onUpdate: () => fn(o.t), onComplete: () => { fn(1); if (fatto) fatto(); }}); corsa.push(an); }
+function passi(s) { return SCENE[s].passi.length; }
+function pannello(s) {
+  const sc = SCENE[s];
+  $('pannello').innerHTML = `<div class="sopra">Scena ${s + 1} di ${SCENE.length} · ${sc.min} minuti</div><h1 class="titolo">${sc.titolo}</h1>` +
+    sc.passi.map((p, k) => typeof p === 'string' ? `<div class="blocco" data-v="${s}.${k}">${p}</div>` : `<div class="blocco q${p.uscita ? ' uscita' : ''}" data-v="${s}.${k}">${p.q}</div>`).join('');
+}
+function vai(s, f, anim) {
+  if (FERMO) anim = false;
+  corsa.forEach(a => { try { a.pause(); } catch (e) {} }); corsa = []; nave.setAttribute('opacity', 0);
+  s = Math.max(0, Math.min(SCENE.length - 1, s)); f = Math.max(0, Math.min(passi(s) - 1, f));
+  if (s !== S || !$('pannello').firstChild) pannello(s);
+  S = s; F = f;
+  const sc = SCENE[s], nomeVis = typeof sc.vis === 'function' ? sc.vis(f) : sc.vis;
+  VISIVI.forEach(v => v.classList.toggle('ora', v.dataset.vis === nomeVis));
+  // tappe: stato di ogni elemento, poi animazione di quelle del passo appena aperto
+  const tp = TAPPE[s] || [], visti = new Set();
+  tp.forEach(t => { if (!visti.has(t.el)) { visti.add(t.el); metti(t.el, t.da); } });
+  tp.forEach(t => { if (t.k < f || (t.k === f && !anim)) metti(t.el, t.a); });
+  if (anim) tp.filter(t => t.k === f).forEach(t => tra(t.dur || 1200, t.rit, x => metti(t.el, misto(t.da, t.a, x))));
+  // elementi marcati data-v
+  const nuovi = [];
+  document.querySelectorAll('[data-v]').forEach(el => {
+    const r = intervallo(el, s);
+    if (!r || f < r[0] || f > r[1]) return nascondi(el);
+    if (anim && r[0] === f) nuovi.push(el); else fissa(el);
+  });
+  let attesa = 0, n = 0;
+  nuovi.forEach(el => {
+    if (el.classList.contains('traccia')) {
+      const L = lung(el), dur = Math.max(900, L * 5.5), conNave = el.classList.contains('nave'), rit = attesa; attesa += dur + 150;
+      el.style.strokeDashoffset = L; el.style.opacity = 1;
+      tra(dur, rit, t => {
+        el.style.strokeDashoffset = L * (1 - t);
+        if (conNave && t > 0 && t < 1) { const p = el.getPointAtLength(L * t); nave.setAttribute('transform', `translate(${p.x},${p.y})`); nave.setAttribute('opacity', 1); }
+      }, () => { if (conNave) nave.setAttribute('opacity', 0); });
+    } else {
+      const html = !(el instanceof SVGElement), rit = Math.min(n++ * 110, 1400) + (el.closest('#pannello') ? 0 : 150);
+      el.style.opacity = 0;
+      corsa.push(A.animate(el, html ? {opacity: [0, pieno(el)], translateY: [14, 0], duration: 600, delay: rit, ease: 'outCubic'} : {opacity: [0, pieno(el)], duration: 650, delay: rit + (attesa ? 300 : 0), ease: 'outCubic'}));
+    }
+  });
+  // barra in basso
+  document.querySelectorAll('.sotto .scena').forEach((b, i) => { b.classList.toggle('ora', i === s); b.classList.toggle('fatta', i < s); });
+  $('ind').disabled = s === 0 && f === 0; $('av').disabled = s === SCENE.length - 1 && f === passi(s) - 1;
+  try { history.replaceState(null, '', `?s=${s + 1}&f=${f}`); } catch (e) {}
+}
+const avanti = () => F < passi(S) - 1 ? vai(S, F + 1, true) : S < SCENE.length - 1 && vai(S + 1, 0, true);
+const indietro = () => F > 0 ? vai(S, F - 1, false) : S > 0 && vai(S - 1, 99, false);
+{ const b = $('sotto'); let h = '<button class="freccia" id="ind">◀</button>';
+  SCENE.forEach((sc, i) => h += `<button class="scena" data-i="${i}">${i + 1} · ${sc.nome}</button>`);
+  b.innerHTML = h + '<button class="freccia" id="av">▶</button>';
+  b.querySelectorAll('.scena').forEach(x => x.onclick = () => vai(+x.dataset.i, 0, true));
+  $('av').onclick = avanti; $('ind').onclick = indietro; }
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); avanti(); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); indietro(); }
+  if (e.key === 'Home') vai(0, 0, true);
+});
+{ const q = new URLSearchParams(location.search), s = +(q.get('s') || 1) - 1, f = q.get('f'); vai(s, f == null ? 0 : +f, f == null); }
+setTimeout(() => document.body.classList.add('pronto'), 300);
+</script>
+</body>
+</html>

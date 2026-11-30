@@ -1,5 +1,9 @@
 [
   { "materia": "geostoria", "modulo": "cap-01-vicino-oriente", "argomenti": [2], "titolo": "L'Egitto: il Nilo, il faraone, i geroglifici", "url": "geostoria/slidev/egitto/" },
   { "materia": "geostoria", "modulo": "cap-01-vicino-oriente", "argomenti": [2], "titolo": "L'Egitto: Antico, Medio e Nuovo Regno", "url": "geostoria/slidev/egitto-tre-regni/" },
-  { "materia": "geostoria", "modulo": "cap-07-da-citta-a-impero", "argomenti": [1, 2], "titolo": "Roma conquista l'Italia", "url": "geostoria/slidev/conquista-italia/" }
+  { "materia": "geostoria", "modulo": "cap-07-da-citta-a-impero", "argomenti": [1, 2], "titolo": "Roma conquista l'Italia", "url": "geostoria/slidev/conquista-italia/" },
+  { "materia": "geostoria", "modulo": "cap-01-vicino-oriente", "argomenti": [4], "titolo": "Mille anni di guerre: Hittiti, Assiri, Babilonesi, Persiani", "url": "geostoria/slidev/mille-anni-di-guerre/" },
+  { "materia": "geostoria", "modulo": "cap-01-vicino-oriente", "argomenti": [4], "titolo": "Come si tiene un impero? Assiri e Persiani a confronto", "url": "geostoria/slidev/come-si-tiene-un-impero/" },
+  { "materia": "geostoria", "modulo": "cap-01-vicino-oriente", "argomenti": [5, 6], "titolo": "Ebrei e Fenici: due popoli, due eredità", "url": "geostoria/slidev/ebrei-fenici/mappe/lezione-ebrei-fenici.html" },
+  { "materia": "geostoria", "modulo": "cap-07-da-citta-a-impero", "argomenti": [3], "titolo": "Il nemico assoluto: Roma contro Cartagine", "url": "geostoria/slidev/nemico-assoluto/" }
 ]

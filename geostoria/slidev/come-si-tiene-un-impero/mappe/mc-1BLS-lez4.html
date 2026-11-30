@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa · Mille anni di guerre</title>
+<!--
+Mappa concettuale, 1BLS (copia della 1ALS), cap. 1, lez. 4 «Mille anni di guerre», pp. 61-67.
+Motore: lib/mappa-concettuale.js (Cytoscape.js, MIT). Comandi: frecce o spazio, pulsanti; «Mettiti alla prova» copre i riquadri.
+-->
+</head>
+<body>
+<script src="lib/cytoscape.min.js"></script>
+<script>
+window.MAPPA = {
+ "sopra": "Mappa · cap. 1, lezione 4",
+ "nota": "Manuale pp. 61-67 · carte di p. 62 e p. 66",
+ "tappe": [
+  {
+   "titolo": "Quattro ondate",
+   "testo": "Dal 1650 al 486 a.C. il Vicino Oriente passa di mano quattro volte: <b>Hittiti</b>, <b>Assiri</b>, <b>Babilonesi</b>, <b>Persiani</b>.",
+   "dom": "Quale di questi popoli arriva più lontano?"
+  },
+  {
+   "titolo": "Gli Hittiti",
+   "testo": "Dall'Anatolia, lingua indoeuropea. Cavalli e carri da guerra; <b>Kadesh</b> 1275; crollo verso il 1200 con i <b>popoli del mare</b>.",
+   "dom": "Qual è l'arma degli Hittiti?"
+  },
+  {
+   "titolo": "Gli Assiri",
+   "testo": "IX-VII secolo: dall'alto Tigri a tutto il Vicino Oriente, Egitto compreso (671). <b>Deportazioni</b> e terrore.",
+   "dom": "Perché il terrore fa cadere l'impero?"
+  },
+  {
+   "titolo": "Babilonia rinasce",
+   "testo": "<b>612</b>: Babilonesi e Medi distruggono Ninive. <b>Nabucodonosor II</b>: la Porta di Ishtar. Poi, nel 539, i Persiani.",
+   "dom": "Quanto dura l'impero neobabilonese?"
+  },
+  {
+   "titolo": "Ciro: un altro modo di dominare",
+   "testo": "559-530: Lidia, Babilonia. «Re dei re» ma <b>tolleranza</b>: ai vinti restano dèi, leggi e usanze.",
+   "dom": "Che cosa cambia rispetto agli Assiri?"
+  },
+  {
+   "titolo": "Dario: l'impero organizzato",
+   "testo": "522-486: <b>20 satrapìe</b>, «orecchie del re», strade e corrieri, Susa e Persèpoli. Religione: Zarathustra, Ahura Mazda.",
+   "dom": "Racconta la mappa in un minuto, da sinistra a destra."
+  }
+ ],
+ "nodi": [
+  {"id": "vo", "t": "IL VICINO ORIENTE\nquattro ondate di imperi", "x": 1.5, "y": 0, "tipo": "centro", "tappa": 0},
+  {"id": "hit", "t": "1650-1200\nHittiti (Anatolia)", "x": 0, "y": 1.1, "tipo": "fatto", "tappa": 1},
+  {"id": "carri", "t": "cavalli e carri;\nKadesh 1275", "x": 0, "y": 2.2, "tipo": "esito", "tappa": 1},
+  {"id": "mare", "t": "popoli del mare:\ncrollo verso il 1200", "x": 0, "y": 3.3, "tipo": "causa", "tappa": 1},
+  {"id": "ass", "t": "IX-VII secolo\nAssiri (dal Tigri)", "x": 1, "y": 1.1, "tipo": "fatto", "tappa": 2},
+  {"id": "terr", "t": "deportazioni, terrore;\nEgitto 671", "x": 1, "y": 2.2, "tipo": "esito", "tappa": 2},
+  {"id": "riv", "t": "rivolte: 612\ncade Ninive", "x": 1, "y": 3.3, "tipo": "causa", "tappa": 2},
+  {"id": "bab", "t": "604-562\nNabucodonosor II", "x": 2, "y": 1.1, "tipo": "fatto", "tappa": 3},
+  {"id": "ish", "t": "Gerusalemme;\nPorta di Ishtar", "x": 2, "y": 2.2, "tipo": "esito", "tappa": 3},
+  {"id": "c539", "t": "539: Babilonia\nai Persiani", "x": 2, "y": 3.3, "tipo": "causa", "tappa": 3},
+  {"id": "ciro", "t": "559-530\nCiro il Grande", "x": 3, "y": 1.1, "tipo": "fatto", "tappa": 4},
+  {"id": "tol", "t": "tolleranza:\ndèi, leggi, tributo", "x": 3, "y": 2.2, "tipo": "esito", "tappa": 4},
+  {"id": "dario", "t": "522-486 Dario I:\nsatrapìe, strade, Persèpoli", "x": 3, "y": 3.3, "tipo": "fatto", "tappa": 5}
+ ],
+ "archi": [
+  {"da": "vo", "a": "hit", "t": "", "tappa": 1},
+  {"da": "hit", "a": "carri", "t": "forza", "tappa": 1},
+  {"da": "carri", "a": "mare", "t": "poi", "tappa": 1},
+  {"da": "vo", "a": "ass", "t": "", "tappa": 2},
+  {"da": "ass", "a": "terr", "t": "dominio", "tappa": 2},
+  {"da": "terr", "a": "riv", "t": "provoca", "tappa": 2},
+  {"da": "vo", "a": "bab", "t": "", "tappa": 3},
+  {"da": "bab", "a": "ish", "t": "conquiste", "tappa": 3},
+  {"da": "ish", "a": "c539", "t": "poi", "tappa": 3},
+  {"da": "vo", "a": "ciro", "t": "", "tappa": 4},
+  {"da": "ciro", "a": "tol", "t": "dominio", "tappa": 4},
+  {"da": "tol", "a": "dario", "t": "organizza", "tappa": 5}
+ ],
+ "dy": 130,
+ "dx": 230
+};
+</script>
+<script src="lib/mappa-concettuale.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa · Il nemico assoluto</title>
+<!--
+Mappa concettuale, 2G, cap. 7, lez. 3 «Il nemico assoluto», pp. 380-389 (prime due guerre puniche).
+Motore: lib/mappa-concettuale.js (Cytoscape.js, MIT). Comandi: frecce o spazio, pulsanti; «Mettiti alla prova» copre i riquadri.
+-->
+</head>
+<body>
+<script src="lib/cytoscape.min.js"></script>
+<script>
+window.MAPPA = {
+ "sopra": "Mappa · cap. 7, lezione 3",
+ "nota": "Manuale pp. 380-389 · cronologia p. 388",
+ "tappe": [
+  {
+   "titolo": "Due potenze, un'isola",
+   "testo": "<b>Roma</b>, padrona dell'Italia, e <b>Cartagine</b>, impero sul mare, si scontrano per la <b>Sicilia</b>.",
+   "dom": "Chi chiama Roma in Sicilia?"
+  },
+  {
+   "titolo": "La prima guerra",
+   "testo": "264-241: Roma costruisce una <b>flotta</b>; Milazzo 260, Egadi 241. La Sicilia è la <b>prima provincia</b>.",
+   "dom": "Che cos'è una provincia?"
+  },
+  {
+   "titolo": "Annibale",
+   "testo": "218-202: dalla Spagna, per le Alpi. Ticino, Trebbia, Trasimeno, <b>Canne</b> 216.",
+   "dom": "Perché dopo Canne non marcia su Roma?"
+  },
+  {
+   "titolo": "Roma resiste e vince",
+   "testo": "Gli alleati restano fedeli; <b>Fabio Massimo</b> logora; Scipione in Spagna, poi in Africa: <b>Zama</b> 202.",
+   "dom": "Che cosa perde Cartagine con la pace?"
+  },
+  {
+   "titolo": "Due storici",
+   "testo": "<b>Livio</b> (romano, due secoli dopo) e <b>Polibio</b> (greco, cinquant'anni dopo) raccontano Annibale in modo diverso.",
+   "dom": "Racconta la mappa in un minuto, da sinistra a destra."
+  }
+ ],
+ "nodi": [
+  {"id": "c", "t": "ROMA CONTRO CARTAGINE\nun secolo di guerre", "x": 1, "y": 0, "tipo": "centro", "tappa": 0},
+  {"id": "sic", "t": "264: i Mamertini\nchiamano Roma in Sicilia", "x": 0, "y": 1.1, "tipo": "causa", "tappa": 0},
+  {"id": "g1", "t": "264-241\nprima guerra: la flotta", "x": 0, "y": 2.2, "tipo": "fatto", "tappa": 1},
+  {"id": "prov", "t": "241: Sicilia prima provincia;\n237 Sardegna e Corsica", "x": 0, "y": 3.3, "tipo": "esito", "tappa": 1},
+  {"id": "ann", "t": "218: Annibale\npassa le Alpi", "x": 1, "y": 1.1, "tipo": "fatto", "tappa": 2},
+  {"id": "canne", "t": "216: Canne,\nil disastro", "x": 1, "y": 2.2, "tipo": "esito", "tappa": 2},
+  {"id": "all", "t": "gli alleati restano;\nFabio Massimo logora", "x": 1, "y": 3.3, "tipo": "causa", "tappa": 3},
+  {"id": "zama", "t": "202: Zama,\nScipione vince", "x": 2, "y": 1.1, "tipo": "fatto", "tappa": 3},
+  {"id": "pace", "t": "pace: Cartagine perde\nSpagna e flotta", "x": 2, "y": 2.2, "tipo": "esito", "tappa": 3},
+  {"id": "fonti", "t": "Livio e Polibio:\ndue volti di Annibale", "x": 2, "y": 3.3, "tipo": "nota", "tappa": 4}
+ ],
+ "archi": [
+  {"da": "c", "a": "sic", "t": "", "tappa": 0},
+  {"da": "sic", "a": "g1", "t": "scoppia", "tappa": 1},
+  {"da": "g1", "a": "prov", "t": "Roma vince", "tappa": 1},
+  {"da": "c", "a": "ann", "t": "", "tappa": 2},
+  {"da": "ann", "a": "canne", "t": "vittorie", "tappa": 2},
+  {"da": "canne", "a": "all", "t": "ma", "tappa": 3},
+  {"da": "all", "a": "zama", "t": "porta a", "tappa": 3},
+  {"da": "zama", "a": "pace", "t": "impone", "tappa": 3},
+  {"da": "pace", "a": "fonti", "t": "chi racconta?", "tappa": 4}
+ ],
+ "dy": 130,
+ "dx": 260
+};
+</script>
+<script src="lib/mappa-concettuale.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scherzo o prepotenza? · Ed. civica</title>
+<!--
+Ed. civica, 1ALS, UDA 1 «Cittadini in rete», ora di geostoria: ultima parte del fascicolo EC01-1ALS
+(«Scherzo o prepotenza?», «Che cosa dice la legge», «Il nostro prodotto e il mio gruppo»). Preparata il 1/12/2026.
+Stesso motore della pagina lezione-ebrei-fenici.html (anime.js in lib/, funziona senza rete). Sette scene, ogni scena ha più passi.
+Fonti: le sei situazioni, i tre segni, le domande, i recapiti e il prodotto vengono dal fascicolo
+(materiali/fascicoli/ed-civica-1ALS/EC01-1ALS.tex); la legge è citata dal testo vigente della L. 71/2017 con le modifiche
+della L. 70/2024 (normattiva.it, consultato il 25/11/2026: legge-71-2017-testo-vigente.txt nella stessa cartella):
+art. 1 c. 2 (definizione), art. 2 cc. 1-2 (istanza al gestore, 24 e 48 ore, Garante), art. 4 (referente, codice interno), art. 7 (ammonimento).
+Non viene dalla legge: «parla con un adulto e salva le prove» (consiglio del fascicolo). Le situazioni sono inventate.
+Il nome del referente della scuola non va scritto. Simboli: OpenMoji (CC BY-SA 4.0). Carattere: Lexend (OFL), in lib/font.
+Comandi: frecce, spazio, PagSu/PagGiù, pulsanti. ?s=N&f=K apre la scena N (da 1) al passo K (da 0).
+Marcatura: data-v="s.k" = visibile nella scena s (da 0) dal passo k; "s.a-b" = solo dal passo a al passo b.
+-->
+<style>
+@font-face{font-family:Lexend;src:url(lib/font/Lexend-variabile.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--u:min(1vh,.5625vw);--testo:#1d2430;--grigio:#6b7280;--roma:#b8322a;--lapis:#1f4e8c;--ocra:#b97a12;--verde:#2f7d4f;--viola:#6b3fa0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--testo);font-family:Lexend,"Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+.tutto{display:grid;grid-template-columns:60% 40%;grid-template-rows:1fr auto;height:100vh}
+.palco{position:relative;background:#f6efdd;overflow:hidden}
+.vis{position:absolute;inset:0;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:calc(1.5*var(--u)) 1vw}
+.vis.ora{opacity:1;pointer-events:auto}
+body.pronto .vis{transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){body.pronto .vis{transition:none}}
+.vis svg{width:100%;height:100%;display:block}
+.pannello{display:flex;flex-direction:column;padding:calc(2.6*var(--u)) 2.2vw calc(1.6*var(--u)) 2vw;gap:calc(1.5*var(--u));overflow:hidden}
+.sopra{font-size:calc(2.1*var(--u));font-weight:600;color:var(--grigio);text-transform:uppercase;letter-spacing:.08em}
+.titolo{margin:0;font-size:calc(4.9*var(--u));font-weight:700;color:var(--roma);line-height:1.08}
+.blocco{font-size:calc(3.3*var(--u));line-height:1.32}
+.blocco b{color:var(--lapis)}
+.blocco.q{margin-top:auto;border-left:calc(.6*var(--u)) solid var(--ocra);padding:calc(1*var(--u)) 4.2vw calc(1*var(--u)) 1vw;background:#faf3e3 url(lib/openmoji/270F.svg) no-repeat right .6vw top calc(.4*var(--u))/calc(5.5*var(--u));border-radius:0 calc(.6*var(--u)) calc(.6*var(--u)) 0;color:#4a3a12}
+.blocco.q::before{content:"Sul quaderno";display:block;font-size:calc(1.9*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ocra);margin-bottom:calc(.3*var(--u))}
+.blocco.q.uscita{background-image:url(lib/openmoji/1F3AB.svg)}
+.blocco.q.uscita::before{content:"Biglietto d’uscita"}
+.sotto{grid-column:1 / 3;display:flex;gap:.5vw;align-items:center;padding:calc(1*var(--u)) 1vw;border-top:1px solid #e5e0d0;background:#fff}
+.sotto button{font:inherit;font-size:calc(1.75*var(--u));padding:calc(.8*var(--u)) .6vw;border-radius:calc(.6*var(--u));border:none;background:#eceae3;color:var(--testo);cursor:pointer;white-space:nowrap}
+.sotto .scena{flex:1}
+.sotto .scena.fatta{background:#cfdcee}
+.sotto .scena.ora{background:var(--roma);color:#fff;font-weight:700}
+.sotto .freccia{background:#fff;border:2px solid var(--lapis);color:var(--lapis);font-size:calc(2.1*var(--u));padding:calc(.6*var(--u)) 1.1vw}
+.sotto .freccia:disabled{opacity:.3;cursor:default}
+.fonte{position:absolute;left:1vw;bottom:calc(.8*var(--u));font-size:calc(1.45*var(--u));color:#8a7a55;background:rgba(255,255,255,.7);padding:calc(.2*var(--u)) .6vw;border-radius:calc(.5*var(--u));z-index:5}
+[data-v]{opacity:0}
+button:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+.foglio{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:calc(2*var(--u));padding:calc(1.5*var(--u)) 1.2vw calc(3.5*var(--u))}
+/* scena 1: le sei situazioni */
+.casi{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(1.6*var(--u)) 1.2vw;height:100%}
+.caso{position:relative;background:#fff;border-radius:calc(.9*var(--u));padding:calc(1.4*var(--u)) 1vw calc(1.4*var(--u)) 3.4vw;font-size:calc(3*var(--u));line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.caso .n{position:absolute;left:.8vw;top:calc(1.2*var(--u));font-size:calc(4*var(--u));font-weight:700;color:var(--grigio);line-height:1}
+.esito{display:block;margin-top:calc(.8*var(--u));font-size:calc(2.8*var(--u));font-weight:700;border-radius:calc(.6*var(--u));padding:calc(.4*var(--u)) .7vw;color:#fff;align-self:flex-start}
+.esito.s{background:var(--verde)} .esito.p{background:var(--roma)} .esito.d{background:var(--ocra)}
+/* scena 2: i tre segni */
+.segni{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw}
+.segno{background:#fff;border-top:calc(.9*var(--u)) solid var(--roma);border-radius:calc(.9*var(--u));padding:calc(2.4*var(--u)) 1vw;font-size:calc(3.1*var(--u));line-height:1.28}
+.segno b{display:block;font-size:calc(3.9*var(--u));color:var(--roma);line-height:1.1;margin-bottom:calc(1*var(--u))}
+.rete{background:#e8f0f9;border-radius:calc(.9*var(--u));padding:calc(2*var(--u)) 1.3vw;font-size:calc(3.3*var(--u));line-height:1.3}
+.rete b{color:var(--lapis)}
+/* scena 3: la legge */
+.legge{background:#fff;border-left:calc(.8*var(--u)) solid var(--lapis);border-radius:0 calc(.9*var(--u)) calc(.9*var(--u)) 0;padding:calc(2.2*var(--u)) 1.4vw;font-size:calc(3.2*var(--u));line-height:1.36}
+.legge small{display:block;font-size:calc(2.6*var(--u));font-weight:700;color:var(--lapis);text-transform:uppercase;letter-spacing:.05em;margin-bottom:calc(1*var(--u))}
+.legge mark{background:#fdf3d7;color:inherit;font-weight:600;padding:0 .2vw;border-radius:calc(.4*var(--u))}
+table.parole{width:100%;border-collapse:separate;border-spacing:0 calc(1.4*var(--u));font-size:calc(3.1*var(--u));line-height:1.26;table-layout:fixed}
+.parole td{background:#fff;padding:calc(1.5*var(--u)) 1vw;vertical-align:middle}
+.parole td:first-child{width:52%;border-radius:calc(.8*var(--u)) 0 0 calc(.8*var(--u))}
+.parole td:last-child{background:#fdf3d7;font-weight:700;color:var(--lapis);border-radius:0 calc(.8*var(--u)) calc(.8*var(--u)) 0}
+.parole td:first-child b{color:var(--grigio);margin-right:.5vw}
+/* scena 4: i tempi (svg) */
+.t{font-weight:600;fill:var(--testo)} .t.chi{font-weight:700;fill:var(--lapis)} .t.ora{font-weight:700;fill:var(--roma)} .t.nota{font-weight:500;fill:#4a3a12}
+/* scena 5: chi ti aiuta */
+.aiuti{display:grid;grid-template-columns:1fr 1fr;gap:calc(1.6*var(--u)) 1.2vw}
+.aiuto{background:#fff;border-left:calc(.7*var(--u)) solid var(--verde);border-radius:0 calc(.9*var(--u)) calc(.9*var(--u)) 0;padding:calc(1.6*var(--u)) 1vw;font-size:calc(3*var(--u));line-height:1.26}
+.aiuto b{display:block;font-size:calc(3.3*var(--u));color:var(--verde)}
+.aiuto.lex{border-left-color:var(--lapis)} .aiuto.lex b{color:var(--lapis)}
+/* scena 6: i gruppi */
+.temi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw}
+.tema{background:#fff;border-top:calc(.9*var(--u)) solid var(--viola);border-radius:calc(.9*var(--u));padding:calc(1.6*var(--u)) .9vw;font-size:calc(3*var(--u));line-height:1.25}
+.tema b{display:block;font-size:calc(3.4*var(--u));color:var(--viola);line-height:1.1;margin-bottom:calc(.6*var(--u))}
+.tema small{display:block;margin-top:calc(.8*var(--u));font-size:calc(2.6*var(--u));font-weight:700;color:var(--grigio)}
+.ruoli{display:flex;gap:.8vw;flex-wrap:wrap;align-items:center;font-size:calc(3*var(--u))}
+.ruoli span{background:var(--lapis);color:#fff;font-weight:600;border-radius:calc(.6*var(--u));padding:calc(.7*var(--u)) .9vw}
+.ruoli em{font-style:normal;font-weight:700;color:var(--grigio);font-size:calc(2.6*var(--u));text-transform:uppercase;letter-spacing:.06em}
+.prodotto{background:#fdf3d7;border-radius:calc(.9*var(--u));padding:calc(1.8*var(--u)) 1.2vw;font-size:calc(3.1*var(--u));line-height:1.3}
+.prodotto b{color:var(--roma)}
+.criteri{display:flex;gap:calc(1.4*var(--u)) .9vw;flex-wrap:wrap;font-size:calc(3.2*var(--u))}
+.criteri span{background:#fff;border:2px solid var(--viola);color:var(--viola);font-weight:600;border-radius:calc(.7*var(--u));padding:calc(1.2*var(--u)) 1vw}
+.grande{font-size:calc(4.4*var(--u));font-weight:700;color:var(--roma);line-height:1.15}
+</style>
+</head>
+<body>
+<main class="tutto">
+  <div class="palco">
+    <div class="vis" data-vis="casi"><div class="foglio"><div class="casi">
+      <div class="caso" data-v="0.0"><span class="n">1</span>Dopo una partita persa, nella chat della squadra uno scrive «colpa tua» al portiere, con una faccina. Succede una volta.<span class="esito d" data-v="0.1">? · dipende: una volta sola</span></div>
+      <div class="caso" data-v="0.0"><span class="n">2</span>Da due settimane, ogni giorno, lo stesso compagno riceve nella chat di classe fotomontaggi che lo prendono in giro.<span class="esito p" data-v="0.1">P · si ripete</span></div>
+      <div class="caso" data-v="0.2"><span class="n">3</span>Un gruppo di cinque crea una chat senza una compagna «per organizzare la sua festa a sorpresa».<span class="esito s" data-v="0.3">S · conta l’intenzione</span></div>
+      <div class="caso" data-v="0.2"><span class="n">4</span>Un gruppo di cinque crea una chat senza una compagna per parlare di lei.<span class="esito p" data-v="0.3">P · esclusione</span></div>
+      <div class="caso" data-v="0.4"><span class="n">5</span>Una foto fatta negli spogliatoi viene mandata a un’altra classe senza chiedere a chi c’è dentro.<span class="esito p" data-v="0.5">P · senza consenso</span></div>
+      <div class="caso" data-v="0.4"><span class="n">6</span>Qualcuno entra nel profilo di un compagno con la sua password e scrive a nome suo.<span class="esito p" data-v="0.5">P · furto di profilo</span></div>
+    </div></div></div>
+
+    <div class="vis" data-vis="segni"><div class="foglio">
+      <div class="segni">
+        <div class="segno" data-v="1.0"><b>Si ripete</b>Non una volta: giorni, settimane.</div>
+        <div class="segno" data-v="1.1"><b>Squilibrio di forza</b>Uno contro tanti, o contro chi è isolato.</div>
+        <div class="segno" data-v="1.2"><b>Intenzione di ferire</b>Non è un gioco per tutti e due.</div>
+      </div>
+      <div class="rete" data-v="1.3"><b>In rete, in più:</b> il pubblico è enorme e i contenuti <b>restano</b>.</div>
+    </div></div>
+
+    <div class="vis" data-vis="legge"><div class="foglio">
+      <div class="legge" data-v="2.0"><small>Legge 29 maggio 2017, n. 71 · articolo 1, comma 2</small>«per “cyberbullismo” si intende qualunque forma di <mark>pressione</mark>, <mark>aggressione</mark>, <mark>molestia</mark>, <mark>ricatto</mark>, <mark>ingiuria</mark>, <mark>denigrazione</mark>, <mark>diffamazione</mark>, <mark>furto d’identità</mark>, […] <mark>trattamento illecito di dati personali</mark> in danno di minorenni, realizzata per via telematica, nonché la diffusione di contenuti on line […] il cui scopo intenzionale e predominante sia quello di <mark>isolare un minore</mark> […] o la loro <mark>messa in ridicolo</mark>.»</div>
+    </div></div>
+
+    <div class="vis" data-vis="parole"><div class="foglio">
+      <table class="parole">
+        <tr data-v="2.2"><td><b>6</b> Entra nel profilo e scrive a nome suo</td><td>furto d’identità</td></tr>
+        <tr data-v="2.2"><td><b>5</b> Foto degli spogliatoi a un’altra classe</td><td>trattamento illecito di dati personali</td></tr>
+        <tr data-v="2.2"><td><b>2</b> Fotomontaggi ogni giorno</td><td>denigrazione, messa in ridicolo</td></tr>
+        <tr data-v="2.2"><td><b>4</b> Chat per parlare di lei</td><td>isolare un minore</td></tr>
+      </table>
+    </div></div>
+
+    <div class="vis" data-vis="tempi"><svg id="tempi" viewBox="0 0 960 520" aria-label="I tempi della richiesta di rimozione: gestore del social e Garante"></svg></div>
+
+    <div class="vis" data-vis="aiuto"><div class="foglio">
+      <div class="aiuti">
+        <div class="aiuto lex" data-v="4.0"><b>A scuola</b>Un docente <b style="display:inline;font-size:inherit">referente</b> e un codice interno contro bullismo e cyberbullismo.</div>
+        <div class="aiuto lex" data-v="4.1"><b>Il Questore</b>Può ammonire chi ha più di 14 anni, finché non c’è querela o denuncia.</div>
+        <div class="aiuto" data-v="4.2"><b>Genitori e docenti</b>Il primo passo: parlarne con un adulto.</div>
+        <div class="aiuto" data-v="4.2"><b>Il referente della scuola</b>Coordina le iniziative contro il bullismo.</div>
+        <div class="aiuto" data-v="4.2"><b>Polizia Postale</b>commissariatodips.it</div>
+        <div class="aiuto" data-v="4.2"><b>Telefono Azzurro</b>19696</div>
+      </div>
+    </div></div>
+
+    <div class="vis" data-vis="gruppi"><div class="foglio">
+      <div class="temi">
+        <div class="tema" data-v="5.0"><b>Le fonti</b>Notizie false e dati manipolati.<small>2 gruppi</small></div>
+        <div class="tema" data-v="5.0"><b>La netiquette</b>Le regole per scrivere online.<small>2 gruppi</small></div>
+        <div class="tema" data-v="5.0"><b>Il cyberbullismo</b>La legge e a chi chiedere aiuto.<small>2 gruppi</small></div>
+      </div>
+      <div class="ruoli" data-v="5.1"><em>Ruoli</em><span>Coordinatore</span><span>Cercatore di fonti</span><span>Grafico</span><span>Portavoce</span></div>
+      <div class="prodotto" data-v="5.2"><b>Un’infografica o un poster per gruppo</b>, entro <b>venerdì 11 dicembre</b>. Deve avere: un titolo e un messaggio centrale · informazioni corrette · almeno un esempio concreto · le fonti consultate.</div>
+    </div></div>
+
+    <div class="vis" data-vis="criteri"><div class="foglio">
+      <div class="grande" data-v="6.0">Come sarete valutati</div>
+      <div class="criteri" data-v="6.0"><span>Correttezza dei contenuti</span><span>Completezza</span><span>Uso delle fonti</span><span>Chiarezza</span><span>Esposizione orale</span><span>Collaborazione nel gruppo</span></div>
+    </div></div>
+
+    <div class="fonte">L. 71/2017, testo vigente con la L. 70/2024 (normattiva.it) · situazioni inventate · OpenMoji (CC BY-SA 4.0)</div>
+  </div>
+  <div class="pannello" id="pannello" aria-live="polite"></div>
+  <nav class="sotto" id="sotto" aria-label="Scene della lezione"></nav>
+</main>
+
+<script src="lib/anime.umd.min.js"></script>
+<script>
+const A = window.anime, NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+function E(t, a, p, x) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; }
+
+// ---------- scene: testi del pannello. Ogni voce di «passi» è un passo ('' = nessun testo nuovo);
+// {q, k} = consegna sul quaderno, visibile dal passo k (se manca, dal proprio posto); {t, k} = testo visibile dal passo k ----------
+const SCENE = [
+  {nome: 'Scherzo?', titolo: 'Scherzo o prepotenza?', min: 10, vis: 'casi', passi: [
+    'Sei situazioni <b>inventate</b>. Prima decidi da solo, poi votiamo.',
+    'Una volta o ogni giorno? Conta se <b>si ripete</b>.',
+    '',
+    'Stessa chat, <b>intenzione</b> opposta.',
+    '',
+    'Foto e profili: manca il <b>consenso</b>.',
+    {q: 'Per ogni situazione scrivi <b>S</b> (scherzo), <b>P</b> (prepotenza) o <b>?</b> (dipende) e la parola che ti fa decidere.', k: 0}]},
+  {nome: 'Tre segni', titolo: 'I tre segni della prepotenza', min: 4, vis: 'segni', passi: [
+    'Primo segno: <b>si ripete</b> nel tempo.',
+    'Secondo: c’è uno <b>squilibrio</b> di forza.',
+    'Terzo: c’è l’<b>intenzione di ferire</b>.',
+    'In rete tutto questo pesa di più.',
+    {q: 'Situazione 1 («colpa tua», una volta): quale segno manca? Che cosa la farebbe diventare prepotenza?'}]},
+  {nome: 'La legge', titolo: 'Che cosa dice la legge', min: 8, vis: f => f >= 2 ? 'parole' : 'legge', passi: [
+    'Dal <b>2017</b> il cyberbullismo ha una definizione di legge. Riguarda i <b>minorenni</b>.',
+    {t: 'Quattro situazioni, quattro parole della legge.', k: 2},
+    {q: 'Scegli due delle sei situazioni: con quale parola dell’articolo 1 le chiama la legge?', k: 1}]},
+  {nome: 'Che fare', titolo: 'Un tuo video gira in rete', min: 8, vis: 'tempi', passi: [
+    'Prima di tutto: parlane con un <b>adulto</b> e salva le <b>prove</b> (schermate con la data).',
+    'Da <b>14 anni</b> puoi chiedere tu al gestore del social di <b>oscurare, rimuovere o bloccare</b> il contenuto.',
+    'Se il gestore non risponde, o non si sa chi è: il <b>Garante della privacy</b>.',
+    {q: 'Un compagno di 14 anni trova un suo video diffuso senza permesso. Che cosa può fare, in ordine? Scrivi tre passi.', k: 0}]},
+  {nome: 'Chi aiuta', titolo: 'Non sei solo', min: 5, vis: 'aiuto', passi: [
+    'Ogni scuola ha un <b>referente</b> e, dal 2024, un <b>codice interno</b>. La legge del 2024 vale anche per il bullismo <b>fuori dalla rete</b>.',
+    'L’<b>ammonimento</b>: il Questore convoca il ragazzo con un genitore.',
+    'A chi rivolgersi.',
+    {q: '«Chi vede e non dice nulla non è neutrale». Sei d’accordo? Una riga di argomento.'}]},
+  {nome: 'I gruppi', titolo: 'La Guida di cittadinanza digitale', min: 8, vis: 'gruppi', passi: [
+    '<b>Sei gruppi</b>, due per ogni tema: cinque da quattro, uno da cinque.',
+    'Tutti lavorano su tutto: il <b>ruolo</b> dice solo di che cosa rispondi.',
+    'Tutte le infografiche insieme formano la <b>guida della classe</b>.',
+    {q: 'Compilate la <b>scheda del gruppo</b>: tema, ruoli e, per la prossima volta, un esempio reale con la fonte.'}]},
+  {nome: 'Uscita', titolo: 'Prima di uscire', min: 5, vis: 'criteri', passi: [
+    'Presentazione alla classe entro <b>venerdì 11 dicembre</b>.',
+    {q: '<b>1.</b> Uno dei cinque passi per verificare una notizia, con parole tue.<br><b>2.</b> Dal 2017 un ragazzo di 14 anni può chiedere al gestore di un social di…<br><b>3.</b> Il mio gruppo, il tema e il mio ruolo.', uscita: true}]},
+];
+
+// ---------- scena 4: i tempi della legge (art. 2, commi 1 e 2) ----------
+const tv = $('tempi');
+const X0 = 70, ORA = 8.2;                       // 1 ora = 8.2 unità: 48 ore = 394
+const g1 = E('g', {'data-v': '3.1'}, tv), g2 = E('g', {'data-v': '3.2'}, tv), g0 = E('g', {'data-v': '3.0'}, tv);
+// passo 0: il consiglio (non è nella legge)
+E('rect', {x: 40, y: 20, width: 880, height: 74, rx: 12, fill: '#fdf3d7'}, g0);
+E('text', {x: 62, y: 67, class: 't nota', 'font-size': 29}, g0, 'Prima: un adulto di cui ti fidi · le prove salvate');
+// passo 1: il gestore
+E('text', {x: X0, y: 150, class: 't chi', 'font-size': 31}, g1, 'Il gestore del social');
+E('rect', {x: X0, y: 170, width: 48 * ORA, height: 46, rx: 8, fill: '#e3e0d6'}, g1);
+const b24 = E('rect', {x: X0, y: 170, width: 0, height: 46, rx: 8, fill: '#1f4e8c'}, g1);
+const b48 = E('rect', {x: X0 + 24 * ORA, y: 170, width: 0, height: 46, rx: 8, fill: '#b8322a'}, g1);
+E('text', {x: X0 + 24 * ORA, y: 252, class: 't ora', 'font-size': 29, 'text-anchor': 'middle'}, g1, '24 ore');
+E('text', {x: X0 + 48 * ORA, y: 252, class: 't ora', 'font-size': 29, 'text-anchor': 'middle'}, g1, '48 ore');
+E('text', {x: X0 + 48 * ORA + 30, y: 190, class: 't', 'font-size': 27}, g1, 'entro 24 ore prende in carico,');
+E('text', {x: X0 + 48 * ORA + 30, y: 224, class: 't', 'font-size': 27}, g1, 'entro 48 ore provvede');
+// passo 2: il Garante
+E('path', {d: `M ${X0 + 48 * ORA - 60} 266 v 40 h 20`, fill: 'none', stroke: '#6b7280', 'stroke-width': 4, 'stroke-dasharray': '8 7'}, g2);
+E('text', {x: X0 + 48 * ORA - 20, y: 318, class: 't nota', 'font-size': 27}, g2, 'se non lo fa, o non si sa chi è');
+E('text', {x: X0, y: 382, class: 't chi', 'font-size': 31}, g2, 'Il Garante della privacy');
+E('rect', {x: X0, y: 402, width: 48 * ORA, height: 46, rx: 8, fill: '#e3e0d6'}, g2);
+const bG = E('rect', {x: X0, y: 402, width: 0, height: 46, rx: 8, fill: '#2f7d4f'}, g2);
+E('text', {x: X0 + 48 * ORA, y: 484, class: 't ora', 'font-size': 29, 'text-anchor': 'middle'}, g2, '48 ore');
+E('text', {x: X0 + 48 * ORA + 30, y: 435, class: 't', 'font-size': 27}, g2, 'entro 48 ore provvede');
+
+// ---------- tappe animate per scena: {el, k, da, a}. Prima del passo k l'elemento ha «da», dal passo k ha «a» ----------
+const TAPPE = {
+  3: [
+    {el: b24, k: 1, da: {width: 0}, a: {width: 24 * ORA}, dur: 1100, rit: 500},
+    {el: b48, k: 1, da: {width: 0}, a: {width: 24 * ORA}, dur: 1100, rit: 1700},
+    {el: bG, k: 2, da: {width: 0}, a: {width: 48 * ORA}, dur: 1800, rit: 700}],
+};
+
+// ---------- motore (lo stesso di lezione-ebrei-fenici.html, senza le carte) ----------
+let S = 0, F = 0, corsa = [];
+const PROVA = new URLSearchParams(location.search).get('prova'); // letto subito: vai() riscrive l'indirizzo
+const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VISIVI = [...document.querySelectorAll('.vis')];
+function intervallo(el, s) { // [da, a] dei passi in cui l'elemento è visibile nella scena s, oppure null
+  for (const t of el.dataset.v.split(' ')) { const [sc, r] = t.split('.'); if (+sc !== s) continue; const [a, b] = r.split('-'); return [+a, b == null ? 99 : +b]; }
+  return null;
+}
+function fissa(el) { el.style.opacity = 1; el.style.transform = ''; }
+function nascondi(el) { el.style.opacity = 0; }
+function metti(el, o) { for (const k in o) el.setAttribute(k, o[k]); }
+function misto(da, a, t) { const o = {}; for (const k in a) o[k] = da[k] + (a[k] - da[k]) * t; return o; }
+function tra(dur, rit, fn) { const o = {t: 0}; corsa.push(A.animate(o, {t: 1, duration: dur, delay: rit || 0, ease: 'inOutCubic', onUpdate: () => fn(o.t), onComplete: () => fn(1)})); }
+function passi(s) { return SCENE[s].passi.length; }
+function pannello(s) {
+  const sc = SCENE[s];
+  $('pannello').innerHTML = `<div class="sopra">Scena ${s + 1} di ${SCENE.length} · ${sc.min} minuti</div><h1 class="titolo">${sc.titolo}</h1>` +
+    sc.passi.map((p, k) => p === '' ? '' : typeof p === 'string' ? `<div class="blocco" data-v="${s}.${k}">${p}</div>` : p.t ? `<div class="blocco" data-v="${s}.${p.k}">${p.t}</div>` : `<div class="blocco q${p.uscita ? ' uscita' : ''}" data-v="${s}.${p.k == null ? k : p.k}">${p.q}</div>`).join('');
+}
+function vai(s, f, anim) {
+  if (FERMO) anim = false;
+  corsa.forEach(a => { try { a.pause(); } catch (e) {} }); corsa = [];
+  s = Math.max(0, Math.min(SCENE.length - 1, s)); f = Math.max(0, Math.min(passi(s) - 1, f));
+  if (s !== S || !$('pannello').firstChild) pannello(s);
+  S = s; F = f;
+  const sc = SCENE[s], nomeVis = typeof sc.vis === 'function' ? sc.vis(f) : sc.vis;
+  VISIVI.forEach(v => v.classList.toggle('ora', v.dataset.vis === nomeVis));
+  const tp = TAPPE[s] || [], visti = new Set();
+  tp.forEach(t => { if (!visti.has(t.el)) { visti.add(t.el); metti(t.el, t.da); } });
+  tp.forEach(t => { if (t.k < f || (t.k === f && !anim)) metti(t.el, t.a); });
+  if (anim) tp.filter(t => t.k === f).forEach(t => tra(t.dur || 1200, t.rit, x => metti(t.el, misto(t.da, t.a, x))));
+  const nuovi = [];
+  document.querySelectorAll('[data-v]').forEach(el => {
+    const r = intervallo(el, s);
+    if (!r || f < r[0] || f > r[1]) return nascondi(el);
+    if (anim && r[0] === f) nuovi.push(el); else fissa(el);
+  });
+  let n = 0;
+  nuovi.forEach(el => {
+    const html = !(el instanceof SVGElement), rit = Math.min(n++ * 110, 1400) + (el.closest('#pannello') ? 0 : 150);
+    el.style.opacity = 0;
+    corsa.push(A.animate(el, html ? {opacity: [0, 1], translateY: [14, 0], duration: 600, delay: rit, ease: 'outCubic'} : {opacity: [0, 1], duration: 650, delay: rit, ease: 'outCubic'}));
+  });
+  document.querySelectorAll('.sotto .scena').forEach((b, i) => { b.classList.toggle('ora', i === s); b.classList.toggle('fatta', i < s); });
+  $('ind').disabled = s === 0 && f === 0; $('av').disabled = s === SCENE.length - 1 && f === passi(s) - 1;
+  try { history.replaceState(null, '', `?s=${s + 1}&f=${f}`); } catch (e) {}
+}
+const avanti = () => F < passi(S) - 1 ? vai(S, F + 1, true) : S < SCENE.length - 1 && vai(S + 1, 0, true);
+const indietro = () => F > 0 ? vai(S, F - 1, false) : S > 0 && vai(S - 1, 99, false);
+{ const b = $('sotto'); let h = '<button class="freccia" id="ind">◀</button>';
+  SCENE.forEach((sc, i) => h += `<button class="scena" data-i="${i}">${i + 1} · ${sc.nome}</button>`);
+  b.innerHTML = h + '<button class="freccia" id="av">▶</button>';
+  b.querySelectorAll('.scena').forEach(x => x.onclick = () => vai(+x.dataset.i, 0, true));
+  $('av').onclick = avanti; $('ind').onclick = indietro; }
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); avanti(); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); indietro(); }
+  if (e.key === 'Home') vai(0, 0, true);
+});
+{ const q = new URLSearchParams(location.search), s = +(q.get('s') || 1) - 1, f = q.get('f'); vai(s, f == null ? 0 : +f, f == null); }
+setTimeout(() => document.body.classList.add('pronto'), 300);
+if (PROVA) { // controllo: che cosa esce dai riquadri, scena per scena
+  const out = [];
+  SCENE.forEach((sc, s) => { for (let f = 0; f < passi(s); f++) { vai(s, f, false);
+    for (const sel of ['#pannello', '.vis.ora', '.vis.ora .foglio', '.vis.ora .casi']) { const el = document.querySelector(sel); if (el && el.scrollHeight > el.clientHeight + 1) out.push(`${s + 1}.${f} ${sel} ${el.scrollHeight}>${el.clientHeight}`); }
+    document.querySelectorAll('.vis.ora .caso').forEach((el, i) => { if (el.scrollHeight > el.clientHeight + 1) out.push(`${s + 1}.${f} caso ${i + 1}`); }); } });
+  const p = document.createElement('pre'); p.id = 'misure'; p.textContent = innerWidth + 'x' + innerHeight + ' ' + (out.join(' | ') || 'niente fuori'); document.body.appendChild(p); }
+</script>
+</body>
+</html>

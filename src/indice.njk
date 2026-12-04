@@ -27,7 +27,7 @@ eleventyComputed:
         {% elif rim.length %}{{ a.titolo }} · {% for r in rim %}<a href="/{{ r }}">pagina interattiva{% if rim.length > 1 %} {{ loop.index }}{% endif %}</a>{% if not loop.last %} · {% endif %}{% endfor %}
         {% elif sl.length %}{{ a.titolo }}
         {% else %}<span class="in-preparazione">{{ a.titolo }}</span>{% endif %}
-        {% for d in sl %} · <a class="link-slide" href="/{{ d.url }}">slide della lezione</a>{% endfor %}
+        {% for d in sl %} · <a class="link-slide" href="/{{ d.url }}">{{ 'pagina' if d.url.endsWith('.html') else 'slide' }}: {{ d.titolo }}</a>{% endfor %}
       </li>
       {% endfor %}
     </ol>

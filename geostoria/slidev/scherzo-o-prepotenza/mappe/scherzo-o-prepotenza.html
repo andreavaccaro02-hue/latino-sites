@@ -90,6 +90,43 @@ table.parole{width:100%;border-collapse:separate;border-spacing:0 calc(1.4*var(-
 .criteri{display:flex;gap:calc(1.4*var(--u)) .9vw;flex-wrap:wrap;font-size:calc(3.2*var(--u))}
 .criteri span{background:#fff;border:2px solid var(--viola);color:var(--viola);font-weight:600;border-radius:calc(.7*var(--u));padding:calc(1.2*var(--u)) 1vw}
 .grande{font-size:calc(4.4*var(--u));font-weight:700;color:var(--roma);line-height:1.15}
+/* telefono in verticale: testo sopra, visivo sotto, pagina che scorre; in basso solo le frecce e il contatore */
+.conta{display:none}
+@media (orientation:portrait){
+:root{--u:min(1.4vw,7px)}
+html,body{height:auto;overflow:visible}
+body{overflow-x:hidden}
+.tutto{display:flex;flex-direction:column;height:auto;min-height:100vh;padding-bottom:76px}
+.pannello{order:1;overflow:visible;padding:16px 16px 14px;gap:12px}
+.pannello .via,.foglio .via,.reperti .via,figure.via{display:none}
+.sopra,.blocco.q::before{font-size:14px}
+.blocco.q{margin-top:4px;padding:10px 46px 10px 12px;background-size:34px;background-position:right 8px top 6px}
+.blocco .moji{width:40px;height:40px;margin:0 10px 0 0}
+.palco{order:2;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.vis{padding:14px 12px;justify-content:flex-start;align-items:flex-start}
+.vis:not(.ora){overflow:hidden}
+.vis.ora{position:relative;inset:auto}
+.vis svg{flex:none;width:max(100%,640px);height:auto;aspect-ratio:960/520}
+.foglio{height:auto;padding:0;gap:12px;justify-content:flex-start}
+.fonte,.bozza{position:sticky;left:12px;bottom:auto;display:block;width:calc(100vw - 24px);margin:0 12px 12px;font-size:14px;line-height:1.3;background:none;padding:0}
+.palco:has(.vis.ora > svg)::before{content:"↔ scorri di lato per vedere tutto";display:block;position:sticky;left:0;width:100vw;padding:10px 12px 0;font-size:14px;font-weight:600;color:#8a7a55}
+.sotto{position:fixed;left:0;right:0;bottom:0;z-index:20;gap:12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.sotto .scena{display:none}
+.sotto .freccia{font-size:24px;min-width:72px;min-height:52px;padding:0;border-radius:10px}
+.conta{display:block;flex:1;text-align:center;font-size:17px;font-weight:600;color:var(--grigio)}
+.casi,.segni,.aiuti,.temi{grid-template-columns:1fr;grid-auto-rows:auto;height:auto;gap:12px}
+.caso{padding:12px 12px 12px 46px}
+.caso .n{left:12px;top:12px}
+.esito{padding:4px 10px}
+.segno,.rete,.legge,.aiuto,.tema,.prodotto{padding:14px}
+.legge small,.tema small,.ruoli em{font-size:14px}
+.ruoli,.criteri{gap:8px}
+.ruoli span,.criteri span{padding:6px 10px}
+table.parole,.parole tbody,.parole tr,.parole td{display:block;width:100%}
+.parole td:first-child{width:100%;border-radius:8px 8px 0 0;padding:12px 12px 6px}
+.parole td:last-child{border-radius:0 0 8px 8px;padding:8px 12px}
+.parole tr{margin-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -249,8 +286,8 @@ function intervallo(el, s) { // [da, a] dei passi in cui l'elemento è visibile 
   for (const t of el.dataset.v.split(' ')) { const [sc, r] = t.split('.'); if (+sc !== s) continue; const [a, b] = r.split('-'); return [+a, b == null ? 99 : +b]; }
   return null;
 }
-function fissa(el) { el.style.opacity = 1; el.style.transform = ''; }
-function nascondi(el) { el.style.opacity = 0; }
+function fissa(el) { el.classList.remove('via'); el.style.opacity = 1; el.style.transform = ''; }
+function nascondi(el) { el.classList.add('via'); el.style.opacity = 0; }
 function metti(el, o) { for (const k in o) el.setAttribute(k, o[k]); }
 function misto(da, a, t) { const o = {}; for (const k in a) o[k] = da[k] + (a[k] - da[k]) * t; return o; }
 function tra(dur, rit, fn) { const o = {t: 0}; corsa.push(A.animate(o, {t: 1, duration: dur, delay: rit || 0, ease: 'inOutCubic', onUpdate: () => fn(o.t), onComplete: () => fn(1)})); }
@@ -260,14 +297,16 @@ function pannello(s) {
   $('pannello').innerHTML = `<div class="sopra">Scena ${s + 1} di ${SCENE.length} · ${sc.min} minuti</div><h1 class="titolo">${sc.titolo}</h1>` +
     sc.passi.map((p, k) => p === '' ? '' : typeof p === 'string' ? `<div class="blocco" data-v="${s}.${k}">${p}</div>` : p.t ? `<div class="blocco" data-v="${s}.${p.k}">${p.t}</div>` : `<div class="blocco q${p.uscita ? ' uscita' : ''}" data-v="${s}.${p.k == null ? k : p.k}">${p.q}</div>`).join('');
 }
+const VERT = matchMedia('(orientation: portrait)'); let VISTA = null; // telefono in verticale
 function vai(s, f, anim) {
   if (FERMO) anim = false;
   corsa.forEach(a => { try { a.pause(); } catch (e) {} }); corsa = [];
   s = Math.max(0, Math.min(SCENE.length - 1, s)); f = Math.max(0, Math.min(passi(s) - 1, f));
-  if (s !== S || !$('pannello').firstChild) pannello(s);
+  if (s !== S || !$('pannello').firstChild) { pannello(s); if (VERT.matches) scrollTo(0, 0); }
   S = s; F = f;
   const sc = SCENE[s], nomeVis = typeof sc.vis === 'function' ? sc.vis(f) : sc.vis;
   VISIVI.forEach(v => v.classList.toggle('ora', v.dataset.vis === nomeVis));
+  if (nomeVis !== VISTA) { VISTA = nomeVis; if (VERT.matches) document.querySelector('.palco').scrollLeft = 0; }
   const tp = TAPPE[s] || [], visti = new Set();
   tp.forEach(t => { if (!visti.has(t.el)) { visti.add(t.el); metti(t.el, t.da); } });
   tp.forEach(t => { if (t.k < f || (t.k === f && !anim)) metti(t.el, t.a); });
@@ -279,12 +318,13 @@ function vai(s, f, anim) {
     if (anim && r[0] === f) nuovi.push(el); else fissa(el);
   });
   let n = 0;
-  nuovi.forEach(el => {
+  nuovi.forEach(el => { el.classList.remove('via');
     const html = !(el instanceof SVGElement), rit = Math.min(n++ * 110, 1400) + (el.closest('#pannello') ? 0 : 150);
     el.style.opacity = 0;
     corsa.push(A.animate(el, html ? {opacity: [0, 1], translateY: [14, 0], duration: 600, delay: rit, ease: 'outCubic'} : {opacity: [0, 1], duration: 650, delay: rit, ease: 'outCubic'}));
   });
   document.querySelectorAll('.sotto .scena').forEach((b, i) => { b.classList.toggle('ora', i === s); b.classList.toggle('fatta', i < s); });
+  $('conta').textContent = `scena ${s + 1} di ${SCENE.length}`;
   $('ind').disabled = s === 0 && f === 0; $('av').disabled = s === SCENE.length - 1 && f === passi(s) - 1;
   try { history.replaceState(null, '', `?s=${s + 1}&f=${f}`); } catch (e) {}
 }
@@ -292,7 +332,7 @@ const avanti = () => F < passi(S) - 1 ? vai(S, F + 1, true) : S < SCENE.length -
 const indietro = () => F > 0 ? vai(S, F - 1, false) : S > 0 && vai(S - 1, 99, false);
 { const b = $('sotto'); let h = '<button class="freccia" id="ind">◀</button>';
   SCENE.forEach((sc, i) => h += `<button class="scena" data-i="${i}">${i + 1} · ${sc.nome}</button>`);
-  b.innerHTML = h + '<button class="freccia" id="av">▶</button>';
+  b.innerHTML = h + '<span class="conta" id="conta"></span><button class="freccia" id="av">▶</button>';
   b.querySelectorAll('.scena').forEach(x => x.onclick = () => vai(+x.dataset.i, 0, true));
   $('av').onclick = avanti; $('ind').onclick = indietro; }
 addEventListener('keydown', e => {
